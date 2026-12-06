@@ -33,3 +33,15 @@ test('placeholder chart data cannot enter a render', () => {
   mock.scenes[1].dataRole = 'mock';
   assert.throws(() => validateEpisode(mock), /unverified data/);
 });
+test('English captions have ordered cues and reject missing captions', () => {
+  for (const scene of episode.scenes) {
+    assert.equal(scene.captions[0].at, 0);
+    assert.ok(scene.captions.every(({at}) => at < scene.seconds));
+    assert.doesNotMatch(JSON.stringify(scene), /\p{Script=Han}/u);
+  }
+  const invalid = structuredClone(episode);
+  delete invalid.scenes[0].captions;
+  assert.throws(() => validateEpisode(invalid), /Invalid scene/);
+  invalid.scenes[0].captions = [{at: 0, text: 'Caption'}, {at: 0, text: 'Duplicate'}];
+  assert.throws(() => validateEpisode(invalid), /Invalid scene/);
+});

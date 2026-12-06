@@ -1,35 +1,34 @@
-# EP001 Day 1 研究更新
+# EP001 Day 1 | Research update
 
-信息截至 2026-12-05（美国太平洋时间）。原研究简报、初版财务记录和来源 ID 保留。新增数据以 financial_history.csv 为主，原 financials.csv 保留原精度、指引和细分口径。
+Snapshot through December 5, 2026, Pacific time. Source IDs resolve to dated documents in [sources.csv](sources.csv).
 
-## 财报与治理
+## Filing status and comparability
 
-- FY2027 Q3 总营收 **1,158.44 亿美元**，精确值来自 11 月 17 日提交的 8-K 业绩附件。CFO 评论给出的数据中心营收为 **1,076 亿美元**，精度为 1 亿美元。到快照日，核实到的是财报新闻稿、补充财务资料及 12 月 4 日的 NT 10-Q。数据库标记该季为公司披露、正式 10-Q 延期。[S02](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm) · [S03](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm) · [S04](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
-- NT 10-Q 确认公司识别了财务报告内控重大缺陷，撤回对 FY2026 指定内控有效性结论的依赖，对 PwC 报告的影响限于相关内控意见，也覆盖 FY2026 与 FY2027 前两个季度的指定披露控制结论。公司称这些缺陷未导致此前发布的历史合并财务报表出现错报。出口合规调查和部分台湾出货复核仍在进行。11 月 23 日另有 8-K 报告黄仁勋恢复 CEO 职务一事，生效日为 11 月 22 日。[S04](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm) · [S35](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm)
-- Q4 FY2027 的 1,300 亿美元营收中位数属于管理层指引，保留在原表。区间为上下 3%，额外一周，并假设中国数据中心计算收入为零。待季报发布再填 actual。[S02](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm)
+- NVIDIA’s November 17 Form 8-K exhibits report unaudited fiscal Q3 2027 revenue of **$115.844 billion**, GAAP diluted EPS of **$2.70**, and operating cash flow of **$48.253 billion**. The December 4 notice covers the full Form 10-Q for the quarter ended October 25. Searches of SEC and investor-relations records located the earnings exhibits and late notice and surfaced no full Form 10-Q for the quarter through the cutoff. The EDGAR filings view and JSON feed did not expose a usable listing in this session, so this is a scoped search result. [S02](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm) · [S11](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm) · [S04](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm) · [S41](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm)
+- The notice says the board investigation was ongoing and disclosed material weaknesses in internal control over financial reporting. The withdrawal of reliance covers specified control-effectiveness conclusions. NVIDIA stated the weaknesses had caused no misstatement of previously issued historical consolidated financial statements. The investigation outcome and remediation remain open. [S04](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
+- NVIDIA reports Compute & Networking and Graphics as accounting segments. Data Center is a market platform. FY2026 platform revenue was **$193.737 billion**, or **89.7%** of total revenue (derived). FY2027 investor materials introduce Hyperscale and AI Clouds, Industrial & Enterprise within Data Center. The Q2 Form 10-Q describes a recast after a customer moved from the latter group into Hyperscale. Use like-for-like vintages when comparing those subgroups. [S13](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm) · [S18](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) · [S03](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm)
 
-## 财务序列与口径
+## Financial history
 
-- 6 个财年 FY2021–FY2026 和 12 个连续季度 FY2024 Q4–FY2027 Q3。季度均覆盖总营收、毛利额、营业利润、净利润、Data Center、经营现金流、资本购置及相关本金、FCF、摊薄 EPS、研发、SBC、稀释股数以及主要资产负债表项目。美元列统一为百万美元，EPS 为美元/股，股数为百万股。CSV 空值表示尚未核实或超出同口径采集范围。表中真正报为零的数值以 0 保存。来源列按收入表、平台、现金流和资产负债表分组。SBC 取现金流表口径。毛利率可由毛利额除以营收算得。
-- 年度 Data Center 收入由 FY2024 的 475.25 亿美元增至 FY2026 的 1,937.37 亿美元，收入占比由 78.0% 升至 89.7%，后两项为派生值。早于拆股的 FY2025 Q1 EPS 和显示股数按 2024 年 10 比 1 拆股转换。现金流给出单季值，公司 FCF 口径为经营现金流减购置固定与无形资产的支出及相关本金；FY2021–FY2022 按同式计算。Q4 行来自年度业绩附件，FY2025 和 FY2026 的 Q4 Data Center 用全年减前九个月推算。[S13](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm) · [S16](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm) · [S21](https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm)
-- FY2025/FY2026 个别全年分项和单季加总差 100 万至 200 万美元，保留各期原始披露值和已知差异。FY2027 Q1 保留正式季报的 816.15 亿美元，后续半年值减 Q2 得到 816.16 亿美元。验证脚本列明年度差额，只对指定字段接受该量级偏差。初版以十亿美元披露的四舍五入营收与新表的精确值另做勾稽。
-- Q3 FY2027 市场平台是 Data Center 和 Edge Computing，前者含 Hyperscale 601 亿美元和 ACIE 475 亿美元；会计报告分部仍为 Compute & Networking 和 Graphics。FY2026 10-K 的旧终端市场行还包括 Gaming、Professional Visualization、Automotive 和 OEM & Other。FY2027 Q1 改了市场平台展示，Q2 又将一家公司从 ACIE 调到 Hyperscale，并重列比较期。细分趋势需使用同版重列数据。[S03](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm) · [S13](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm) · [S18](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)
+- The panel covers FY2021–FY2026 and 12 consecutive standalone quarters from FY2024 Q4 through FY2027 Q3. Filled 24 previously blank annual fields spanning FY2021–FY2023. Historical EPS and diluted weighted-average shares derive from the rounded FY2023 Form 10-K values adjusted for the June 2024 10-for-1 split. Those values already reflect the July 2021 split. SBC uses the cash-flow statement for the newly filled years. [S37](https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm) · [S38](https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/nvda-20220130.htm) · [S13](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm)
+- FCF follows the project’s issuer-aligned definition: cash from operations less purchases and related principal payments for property, equipment, and intangibles. FY2025 and FY2026 standalone quarter sums reconcile within the field-specific tolerances printed by the validator. FY2027 Q1 revenue stays at the as-filed $81.615 billion. FY2027 Q2’s H1 figure less standalone Q2 implies $81.616 billion. Preserve both reporting vintages until subsequent disclosure explains the $1 million difference. [S17](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm) · [S18](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm)
+- The supplemental extract records 20 issuer-reported observations. Net receivables reached **$81.033 billion** and inventories **$39.724 billion** at October 25. The first nine months of FY2027 show a **negative $42.642 billion** receivables cash-flow change and a **negative $25.474 billion** adjustment to remove net equity gains from operating cash flow. Track collections and use an explicit earnings bridge to isolate investment gains. Comparing point-in-time balances with cash-flow changes requires adjusting for differences such as acquisitions. [S11](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm)
+- Secondary daily tables show a December 4 regular-session close of **$138.81**. ChartExchange gives **$230.36** on September 4, the preceding trading session for the September 5 calendar anchor. This implies a **−39.74%** price return over the approximate 90-day window, excluding dividends. The prototype opens with the competitive question. [S39](https://chartexchange.com/symbol/nasdaq-nvda/historical) · [S40](https://finance.yahoo.com/quote/NVDA/history/)
 
-## 竞争优势与反证
+## Competitive advantage and risk
 
-| 研究判断 | 已核查证据 | 下一步怎么验证 |
-|---|---|---|
-| CUDA 和系统集成可能降低复杂集群的上线成本 | 公司披露了 CUDA、GPU、CPU、NVLink、网络和机架协同设计，FY2027 Q3 报告 Vera Rubin NVL72 已出货 | 记录模型迁移工时、算子覆盖率、故障恢复时间和同 SLA 的 token 成本。若替代栈持续降低迁移工时，调低软件护城河假设 |
-| AMD 已有可用的训练替代方案 | MLPerf Training v6.1 Closed 的单节点 8 卡 Llama 3.1 8B 任务中，Crusoe MI355X 为 78.339 分钟，Dell B200 为 80.907 分钟，佛罗里达大学 B200 为 81.894 分钟 | 在同一质量阈值与节点规模下扩大样本，补电耗、租价、利用率和推理延迟。竞赛提交使用不同系统和软件栈，精确比较范围限于该次训练耗时 |
-| 云厂商自研芯片可能限制通用推理定价 | Google Ironwood TPU 和 AWS Trainium3 已有产品公告，AWS 另披露 TorchNeuron 公测 | 跟踪相同模型、同区域、同精度、吞吐和 P99 延迟的实际支出。若两家云客户在更多稳定负载上扩用自研方案，调低 NVIDIA 的量价假设 |
-| 供应与客户集中让增长更容易出现波动 | FY2026 10-K 披露两个直客分别占营收 22% 和 14%，并披露一季度 H20 相关 45 亿美元费用。Q3 FY2027 CFO 评论披露供应和产能承诺 3,900 亿美元 | 跟踪宽限期后的季度披露、供应承诺到期和延期条款、客户回款及毛利。直客可能是分销商或集成商，不能直接映射终端需求 |
+| Claim | Evidence | What would change the view |
+| --- | --- | --- |
+| Software and networking may help NVIDIA retain customers | NVIDIA documents CUDA, GPUs and networking as parts of the same platform. This supports a full-stack product claim. | Repeatable migrations with similar engineering effort and better cost per token at the same workload and latency would weaken the switching-cost hypothesis. S06, S13, S30–S32. |
+| AMD can compete on a specific training workload | In MLPerf Training v6.1 Closed, one-node configurations with eight accelerators reached the Llama 3.1 8B target in 78.339 minutes for Crusoe MI355X and 80.907 minutes for Dell B200. Hardware and software stacks differ. | Measure time and energy to target, billed cost, system availability, and reproducibility. S12, S33, S42. |
+| Google has demonstrated a viable alternative at scale | Google submitted Closed DeepSeek-V3 runs on 8,192 Ironwood chips and 256 NVIDIA GB300 GPUs. These are different system sizes and prices remain open. AWS Trainium3 availability adds a separate alternative. | Compare a common workload and quality target with equivalent delivered capacity, then validate migration and economics. S31, S42, S44, S45. |
+| Customer concentration and commitments can affect cash flows | Two direct customers represented 22% and 14% of FY2026 revenue. The Q3 CFO commentary reports supply and capacity commitments of $390 billion. The counterparties may include intermediaries, and committed spend has different timing and terms from debt. | Track collection and inventory trends, end-customer exposure where disclosed, and the timing, conditions and cancellation terms of commitments. S03, S11, S13. |
+| Export restrictions have a measurable financial effect | NVIDIA reported a $4.5 billion H20 charge in FY2026 Q1 for excess inventory and purchase obligations. The late notice describes a separate Taiwan shipment review. | Track shipment and enforcement disclosures and any further charges alongside changes in export rules. S04, S13. |
 
-基准质量目标、系统配置和原始发布入口见 benchmarks.csv。推理 TCO 数值留空。数据中心业务的收入占比不能作为外部市场份额。同期不存在只凭这组数据可给出的估值结论。[S12](https://mlcommons.org/2026/11/mlperf-training-v6-1-results/) · [S13](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm) · [S33](https://results.mlcommons.org/training)
+## Outstanding research
 
-## 待核查
-
-- [ ] 截止日后的信息另记日期。正式 10-Q 出现后逐项比对 8-K 三份附件、现金流及内控披露，复核台湾出货调查与整改。
-- [ ] 补独立市场份额及其分母，并核对 2026-12-04 收盘和过去 90 天总回报；当前不把价格或市占率放进分镜。
-- [ ] 将 MSFT、GOOG、AMZN、META、ORCL 和主要 neocloud 的资本开支及融资做成独立输入。使用各公司正式财报，另查现金流、买方自研芯片、租赁与转售，避免重复计量。
-- [ ] 对 AMD、TPU、Trainium 和 NVIDIA 抽取同任务推理结果和供应报价。以同质量、P99 延迟、精度、批量、节点数和利用率衡量 TCO，记录承诺时点与数量限制。
-- [ ] 将 S03 的未来承诺按期限、可取消性和融资结构拆解。跟踪毛利、净股权投资收益与持仓影响后，再做 Bear/Base/Bull 和反向估值。
+- [ ] Retrieve the full FY2027 Q3 Form 10-Q when available and reconcile all three furnished exhibits against it. Refresh governance disclosures from SEC and investor relations.
+- [ ] Build a timing schedule for disclosed purchase and lease commitments and clarify the residual exposure after any lease assignments.
+- [ ] Collect comparable MSFT, Alphabet, Amazon, Meta, Oracle, and neocloud capex, cash flow, and debt with explicit period and capex definitions.
+- [ ] Establish a credible accelerator market denominator and collect matched inference data, utilization, and priced capacity. Verified training runs support workload-specific comparisons.
+- [ ] Bridge operating income to normalized earnings and cash flow before modeling bear, base, and bull scenarios. Keep valuation and the investment rating open.

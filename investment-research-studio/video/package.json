@@ -6,6 +6,7 @@
   "engines": {"node": ">=24"},
   "scripts": {
     "check": "node --check src/ResearchVideo.ts && node --test test/prototype.test.js",
+    "review": "node scripts/build-review.mjs",
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.tsx",
     "compositions": "remotion compositions src/index.tsx",

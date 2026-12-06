@@ -9,8 +9,8 @@ S07,AMD,ROCm compatibility matrix,,https://rocm.docs.amd.com/en/latest/compatibi
 S08,Google Cloud,Cloud TPU docs,,https://docs.cloud.google.com/tpu/docs,vendor documentation,2026-12-05
 S09,AWS,TorchNeuron native PyTorch public beta,2026-10 (day pending),https://aws.amazon.com/about-aws/whats-new/2026/10/aws-announce-native-pytorch-support-trainium/,vendor announcement,2026-12-05
 S10,MLCommons,Inference datacenter benchmark v6.1,,https://mlcommons.org/benchmarks/inference-datacenter/,independent benchmark framework; individual submissions need review,2026-12-05
-S11,SEC / NVIDIA,Supplemental financial information,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm,located; detailed extraction pending,2026-12-05
-S12,MLCommons,Training v6.1 results,2026-11 (day pending),https://mlcommons.org/2026/11/mlperf-training-v6-1-results/,benchmark results source; matched comparison pending,2026-12-05
+S11,SEC / NVIDIA,Supplemental financial information,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm,income and balance sheets; standalone and nine-month cash flow; investment and inventory details,2026-12-05
+S12,MLCommons,Training v6.1 results,2026-11 (day pending),https://mlcommons.org/2026/11/mlperf-training-v6-1-results/,round summary for Closed matched training results; see S33 for rows,2026-12-05
 S13,SEC / NVIDIA,FY2026 Form 10-K,2026-02-25,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm,Items 1/1A/7/8; statement lines and end-market note,2026-12-05
 S14,SEC / NVIDIA,FY2023 Form 10-K reproduced in annual report,,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000082/a2023annualreport.pdf,Item 8; FY2021–FY2023 comparative statements and end-market note,2026-12-05
 S15,SEC / NVIDIA,Q4 FY2026 earnings exhibit,2026-02-25,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm,quarter/year statements and FCF reconciliation,2026-12-05
@@ -35,3 +35,12 @@ S33,MLCommons,Training Explorer v6.1,2026-11-16,https://results.mlcommons.org/tr
 S34,SEC,NVIDIA EDGAR company filings,,https://www.sec.gov/edgar/browse/?CIK=1045810,issuer CIK 1045810; search and verify subsequent filings separately,2026-12-05
 S35,SEC / NVIDIA,November 23 Form 8-K,2026-11-23,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm,Item 5.02; CEO reinstatement effective November 22,2026-12-05
 S36,NVIDIA,Vera Rubin platform announcement,2026-01-05,https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer,vendor product announced and vendor performance claims,2026-12-05
+S37,SEC / NVIDIA,FY2023 Form 10-K,2023-02-24,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm,Item 8; FY2021-FY2023 income and cash flow; FY2022-FY2023 balance sheets,2026-12-05
+S38,SEC / NVIDIA,FY2022 Form 10-K,2022-03-18,https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/nvda-20220130.htm,Item 8; FY2021 comparative balance sheet,2026-12-05
+S39,ChartExchange,NVDA daily historical prices,,https://chartexchange.com/symbol/nasdaq-nvda/historical,Secondary; daily Close column for September 4 and December 4; use dated rows,2026-12-05
+S40,Yahoo Finance,NVDA daily historical prices,,https://finance.yahoo.com/quote/NVDA/history/,Secondary; corroborates December 4 regular-session close,2026-12-05
+S41,SEC,EDGAR filing detail for December 4 NT 10-Q,2026-12-04,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm,Filing date and acceptance time; quarter end appears in the notice itself,2026-12-05
+S42,MLCommons,MLPerf Training rules,,https://github.com/mlcommons/training_policies/blob/master/training_rules.adoc,Closed division v6.1 Llama 3.1 8B target of 3.3 log perplexity,2026-12-05
+S43,SEC,NVIDIA EDGAR submissions feed,,https://data.sec.gov/submissions/CIK0001045810.json,Issuer filing feed; rolling JSON endpoint for prepublication refresh,2026-12-05
+S44,Google Cloud,Google Cloud TPU and GPU MLPerf Training v6.1 submissions,2026-11-16,https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/training-performance-benchmarks-tpus/,submitter-reported Closed benchmark results with IDs; updated November 18,2026-12-05
+S45,MLCommons,Training v6.1 analysis,2026-11-16,https://mlcommons.org/2026/11/mlperf-training-v6-1-insights/,round methodology and results across accelerator platforms,2026-12-05

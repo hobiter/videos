@@ -8,55 +8,55 @@
     {
       "id": "intro",
       "plannedDurationSeconds": 60,
-      "title": "核心问题与财报/股价",
+      "title": "What keeps customers on NVIDIA?",
       "status": "research_pending"
     },
     {
       "id": "leadership",
       "plannedDurationSeconds": 90,
-      "title": "龙头地位与财务",
+      "title": "Revenue scale and market leadership",
       "status": "research_pending"
     },
     {
       "id": "products",
       "plannedDurationSeconds": 120,
-      "title": "产品与架构",
+      "title": "The product portfolio",
       "status": "research_pending"
     },
     {
       "id": "moat",
       "plannedDurationSeconds": 180,
-      "title": "六层护城河",
+      "title": "Where the platform has an edge",
       "status": "research_pending"
     },
     {
       "id": "competition",
       "plannedDurationSeconds": 120,
-      "title": "竞争与TCO",
+      "title": "Competing chips and deployment costs",
       "status": "research_pending"
     },
     {
       "id": "growth",
       "plannedDurationSeconds": 120,
-      "title": "增长与客户资本开支",
+      "title": "Where growth could come from",
       "status": "research_pending"
     },
     {
       "id": "risks",
       "plannedDurationSeconds": 90,
-      "title": "治理、承诺与风险",
+      "title": "Governance, supply and cash-flow risks",
       "status": "research_pending"
     },
     {
       "id": "valuation",
       "plannedDurationSeconds": 90,
-      "title": "三情景估值",
+      "title": "Valuation scenarios",
       "status": "research_pending"
     },
     {
       "id": "conclusion",
       "plannedDurationSeconds": 30,
-      "title": "结论与跟踪",
+      "title": "What to watch next",
       "status": "research_pending"
     }
   ]

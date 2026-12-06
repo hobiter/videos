@@ -81,10 +81,9 @@ for row in history:
     assert row["status"] in {"filed_annual", "filed_interim", "furnished_q4", "furnished_10q_delayed"}, row
     assert date.fromisoformat(row["fiscal_end"]) <= CUTOFF, row
     for column in source_columns:
-        linked(row[column], allow_blank=column == "balance_sources" and period in {"FY2021", "FY2022", "FY2023"})
+        linked(row[column])
     figures = {name: amount(row, name) for name in numeric}
-    required = numeric if period not in {"FY2021", "FY2022", "FY2023"} else (*numeric[:10], "rd_usd_m")
-    assert all(figures[key] is not None and figures[key].is_finite() for key in required), period
+    assert all(figure is not None and figure.is_finite() for figure in figures.values()), period
     for key in numeric:
         if figures[key] is not None and key != "eps_usd_split_adjusted":
             assert figures[key] == figures[key].to_integral_value(), (period, key)
@@ -131,7 +130,19 @@ for row in bench:
     else:
         assert row["data_type"] == "unverified" and amount(row, "value") is None, row
 
+supplemental = read("supplemental_financials.csv", [
+    "period", "period_end", "metric", "value", "unit", "data_type", "source_id", "published_date",
+])
+unique(supplemental, "period", "metric")
+for row in supplemental:
+    linked(row["source_id"])
+    assert row["data_type"] == "reported" and row["unit"] == "USDm", row
+    assert amount(row, "value").is_finite(), row
+    assert date.fromisoformat(row["period_end"]) <= date.fromisoformat(row["published_date"]) <= CUTOFF, row
+    assert row["period"] in {"FY2026", "FY2027-Q3", "FY2026-9M", "FY2027-9M"}, row
+
 print(f"PASS: {len(sources)} sources, {len(matrix)} claims, {len(legacy)} seed metrics, "
-      f"{len(annual)} fiscal years, {len(quarters)} consecutive quarters, {len(bench)} benchmark rows.")
+      f"{len(annual)} fiscal years, {len(quarters)} consecutive quarters, {len(bench)} benchmark rows, "
+      f"{len(supplemental)} supplemental observations.")
 for note in notes:
     print("Reconciliation:", note)

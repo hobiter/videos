@@ -1,20 +1,24 @@
-# Remotion 60 秒样片
+# EP001 Remotion prototype
 
-EP001 为 1920 × 1080、30 fps、1800 帧。使用本地文字与图表构件。中文屏幕字幕和来源 ID 由 src/ep001.json 提供，旁白另见 ../production/NVDA/prototype_narration.md。
+The 60-second composition runs at 1920 × 1080, 30 fps, and 1,800 frames. It has English on-screen text and timed captions. The [narration script](../production/NVDA/prototype_narration.md) follows the caption cues. The Remotion render is silent; an existing scratch WAV and narrated draft in `out/` are separate review artifacts awaiting listening review.
 
-Windows PowerShell，Node.js 24：
+From this directory in PowerShell with Node.js 24:
 
 ```powershell
-npm install
-npm run check
-npm run typecheck
-npm run compositions
-npm run still
-npm run render
+npm.cmd install
+npm.cmd run check
+npm.cmd run typecheck
+npm.cmd run compositions
+npm.cmd run still
+npm.cmd run render
 ```
 
-渲染目标为 out/EP001.mp4。用 npm run studio 可预览和拖动时间轴。渲染前需能访问 npm，以及 Remotion 首次启动所需的浏览器下载源。配置遵循 [Remotion 安装文档](https://www.remotion.dev/docs/installation) 和 [渲染文档](https://www.remotion.dev/docs/render)。如中文字体显示异常，检查系统是否有 Microsoft YaHei 或 Noto Sans CJK SC。
+Studio is available through `npm.cmd run studio` after installation. The render target is `out/EP001.mp4` and the still target is `out/EP001-still.png`. The first Remotion run may need to download Chromium. Remotion packages use the same pinned version, following the [official setup documentation](https://www.remotion.dev/docs/brownfield).
 
-复用时在 JSON 中替换片名、截止日期、场景、数据、已验证状态和来源。场景秒数按 FPS 转成帧。可用场景类型为标题、横向比例图和两栏卡片。第一个测试验证 EP001 的四段时间轴，第二个测试将图表、最新季度营收和来源 ID 与研究数据核对。创建新一期时同步更新对应测试及来源核查路径。禁止将占位数字标成已核实数据。
+Use `src/ep001.json` for episode copy, cited values, and caption timings. Each scene starts its captions at zero seconds relative to that scene. `src/ResearchVideo.ts` renders reusable headline, revenue chart, and card scenes. Source IDs resolve through the research source registry. The Node checks run independently of the Remotion dependencies.
 
-本次 Windows 环境的 npm 注册表无法解析，离线缓存也缺少 @remotion/cli。实际通过了无依赖数据和时间轴测试。tsc、Remotion Studio、试帧和 MP4 渲染仍待依赖可用后验证。
+## Offline review cut
+
+Run `npm.cmd run review` from this directory with Node.js 24. This command uses the existing episode JSON and runs without npm dependencies. Open `out/EP001-review.html` to play, scrub, or jump to a scene. It mirrors the episode duration, content, chart values, source footers, and caption timings. The layout is a browser approximation of the Remotion composition.
+
+The same command writes `out/EP001-en.srt` for use as a separate subtitle track. The review has no audio. Use the timed narration script for recording.

@@ -6,11 +6,20 @@
       "kind": "headline",
       "dataRole": "question",
       "seconds": 9,
-      "kicker": "投资研究",
-      "title": "英伟达的优势能维持多久？",
-      "body": "数据中心收入、软件生态、替代芯片",
-      "caption": "看英伟达的长期竞争力，先从收入来源和客户能选什么入手。",
-      "status": "研究问题",
+      "kicker": "THE INVESTMENT QUESTION",
+      "title": "How durable is NVIDIA’s lead?",
+      "body": "What keeps customers on NVIDIA as rival chips improve?",
+      "captions": [
+        {
+          "at": 0,
+          "text": "NVIDIA has become a giant in data center computing."
+        },
+        {
+          "at": 4,
+          "text": "How durable is its lead as rival chips improve?"
+        }
+      ],
+      "status": "Research question",
       "sources": [
         "S13",
         "S30",
@@ -21,10 +30,23 @@
       "kind": "chart",
       "dataRole": "verified",
       "seconds": 17,
-      "kicker": "财务数据 / 10-K",
-      "title": "数据中心已占营收近九成",
-      "body": "按英伟达财年，单位为十亿美元。",
-      "caption": "到 FY2026，数据中心收入达到 1,937 亿美元，占总营收 89.7%。",
+      "kicker": "REVENUE MIX",
+      "title": "Data Center drove the expansion",
+      "body": "Reported fiscal-year revenue",
+      "captions": [
+        {
+          "at": 0,
+          "text": "Data Center revenue rose from about $48 billion in fiscal 2024"
+        },
+        {
+          "at": 5,
+          "text": "to about $194 billion in fiscal 2026."
+        },
+        {
+          "at": 10,
+          "text": "By then, Data Center accounted for nearly 90% of NVIDIA’s revenue."
+        }
+      ],
       "rows": [
         {
           "label": "FY2024",
@@ -42,7 +64,7 @@
           "dataCenter": 193737
         }
       ],
-      "status": "公司 10-K · 占比为计算值",
+      "status": "FY2026 Form 10-K · Filed Feb 25, 2026",
       "sources": [
         "S13"
       ]
@@ -51,23 +73,36 @@
       "kind": "cards",
       "dataRole": "analysis",
       "seconds": 18,
-      "kicker": "竞争格局",
-      "title": "护城河要用迁移成本来检验",
-      "body": "同一模型、同一质量，再比部署工时和每百万 token 成本。",
-      "caption": "CUDA 和机架集成可能降低上线成本。替代平台已经可用，实际迁移成本还要测。",
-      "cards": [
+      "kicker": "COMPETITION",
+      "title": "The moat goes beyond the chip",
+      "body": "The test is cost per token at the latency customers need.",
+      "captions": [
         {
-          "title": "平台优势",
-          "body": "CUDA、软件库、GPU 和网络集成。",
-          "tag": "公司已披露"
+          "at": 0,
+          "text": "NVIDIA offers CUDA software, accelerators and high-speed networking."
         },
         {
-          "title": "替代选择",
-          "body": "Google TPU、AWS Trainium、AMD Instinct。",
-          "tag": "厂商已披露"
+          "at": 5,
+          "text": "Google TPU, AWS Trainium and AMD Instinct give buyers alternatives."
+        },
+        {
+          "at": 11,
+          "text": "Compare the cost of serving the same model at the same latency."
         }
       ],
-      "status": "待检验的判断",
+      "cards": [
+        {
+          "title": "NVIDIA’s platform",
+          "body": "CUDA, GPUs and high-speed networking",
+          "tag": "PRODUCTS"
+        },
+        {
+          "title": "Alternative chips",
+          "body": "Google TPU, AWS Trainium and AMD Instinct",
+          "tag": "COMPETITORS"
+        }
+      ],
+      "status": "Competitive analysis",
       "sources": [
         "S06",
         "S13",
@@ -80,23 +115,36 @@
       "kind": "cards",
       "dataRole": "verified",
       "seconds": 16,
-      "kicker": "财报与治理跟踪",
-      "title": "业绩已公布，10-Q 延期",
-      "body": "后续核对正式季报、内控整改进展和调查披露。",
-      "caption": "公司披露了财报内控重大缺陷，正式季报延期。调查结果仍待披露。",
+      "kicker": "FILING STATUS",
+      "title": "NVIDIA delayed its quarterly filing",
+      "body": "For fiscal Q3 2027, ended October 25, 2026",
+      "captions": [
+        {
+          "at": 0,
+          "text": "NVIDIA reported roughly $116 billion in fiscal third-quarter revenue."
+        },
+        {
+          "at": 5,
+          "text": "On December 4, it filed a late notice and disclosed control weaknesses."
+        },
+        {
+          "at": 11,
+          "text": "As of December 5, the full quarterly filing was still pending."
+        }
+      ],
       "cards": [
         {
           "title": "$115.844B",
-          "body": "FY2027 Q3 营收，11 月 17 日发布。",
-          "tag": "8-K 业绩附件"
+          "body": "Unaudited quarterly revenue, reported November 17",
+          "tag": "FORM 8-K EXHIBIT"
         },
         {
-          "title": "财报内控重大缺陷",
-          "body": "12 月 4 日公司披露调查仍在进行。",
-          "tag": "NT 10-Q"
+          "title": "Internal controls",
+          "body": "Material weaknesses disclosed December 4",
+          "tag": "FORM NT 10-Q"
         }
       ],
-      "status": "公司披露 · 截至 2026-12-05",
+      "status": "Snapshot · December 5, 2026",
       "sources": [
         "S02",
         "S04"
