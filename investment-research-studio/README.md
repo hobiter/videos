@@ -1,6 +1,6 @@
 # AI Investment Research Studio
 
-A reusable research-to-video project. EP001: NVIDIA long-term investment value. Research snapshot: 2026-12-05. Native Codex project and Remotion runtime are not yet created; this is a portable source-and-planning starter, not a finished video or recommendation.
+A reusable research-to-video project. EP001: NVIDIA long-term investment value. Research snapshot: 2026-12-05. The Day 1 work is recorded in DAY1_HANDOFF.md. The local Remotion source is in video/; dependency installation and the MP4 render are pending.
 
 ## Start on Windows
 1. Extract the ZIP to a local workspace (e.g. `C:\Projects\investment-research-studio`).

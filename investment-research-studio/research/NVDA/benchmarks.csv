@@ -1,0 +1,5 @@
+id,published_date,suite,version,division,workload,quality,submitter,system,accelerator,nodes,accelerators,metric,unit,value,source_ids,data_type,notes
+B01,2026-11-16,MLPerf Training,6.1,Closed,Llama 3.1 8B,C4; 3.3 log perplexity,Crusoe,1xMI355X-288GB_2xEPYC-9575F,AMD Instinct MI355X,1,8,time to target,min,78.339,S12;S33,published_result,AMD Primus / PyTorch 2.10 ROCm TransformerEngine ROCm AITER
+B02,2026-11-16,MLPerf Training,6.1,Closed,Llama 3.1 8B,C4; 3.3 log perplexity,Dell,1xXE9785Lx8B200-SXM-180GB,NVIDIA B200,1,8,time to target,min,80.907,S12;S33,published_result,PyTorch NVIDIA Release 26.09
+B03,2026-11-16,MLPerf Training,6.1,Closed,Llama 3.1 8B,C4; 3.3 log perplexity,University-of-Florida,HiPerGator DGX B200,NVIDIA B200,1,8,time to target,min,81.894,S12;S33,published_result,PyTorch NVIDIA Release 26.09
+B04,,MLPerf Inference Datacenter,6.1,Closed,Llama 3.1 405B,Match accuracy target and latency,,,,,,server throughput,tokens/s,,S10,unverified,Comparable TPU/Trainium and system prices or fleet utilization unresolved

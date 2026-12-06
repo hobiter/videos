@@ -1,4 +1,4 @@
-﻿id,publisher,title,published_date,url,scope,reviewed_as_of
+id,publisher,title,published_date,url,scope,reviewed_as_of
 S01,NVIDIA,Q3 FY2027 earnings release,2026-11-17,https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/,company reported,2026-12-05
 S02,SEC / NVIDIA,8-K exhibit 99.1 earnings release,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm,primary filing; same issuer data as S01,2026-12-05
 S03,SEC / NVIDIA,CFO commentary,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm,primary issuer disclosure,2026-12-05
@@ -11,3 +11,27 @@ S09,AWS,TorchNeuron native PyTorch public beta,2026-10 (day pending),https://aws
 S10,MLCommons,Inference datacenter benchmark v6.1,,https://mlcommons.org/benchmarks/inference-datacenter/,independent benchmark framework; individual submissions need review,2026-12-05
 S11,SEC / NVIDIA,Supplemental financial information,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm,located; detailed extraction pending,2026-12-05
 S12,MLCommons,Training v6.1 results,2026-11 (day pending),https://mlcommons.org/2026/11/mlperf-training-v6-1-results/,benchmark results source; matched comparison pending,2026-12-05
+S13,SEC / NVIDIA,FY2026 Form 10-K,2026-02-25,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm,Items 1/1A/7/8; statement lines and end-market note,2026-12-05
+S14,SEC / NVIDIA,FY2023 Form 10-K reproduced in annual report,,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000082/a2023annualreport.pdf,Item 8; FY2021–FY2023 comparative statements and end-market note,2026-12-05
+S15,SEC / NVIDIA,Q4 FY2026 earnings exhibit,2026-02-25,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm,quarter/year statements and FCF reconciliation,2026-12-05
+S16,SEC / NVIDIA,Q3 FY2026 Form 10-Q,2025-11-19,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm,Items 1 and 2; statements and market table,2026-12-05
+S17,SEC / NVIDIA,Q1 FY2027 Form 10-Q,2026-05-20,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm,Items 1 and 2; statements and market table,2026-12-05
+S18,SEC / NVIDIA,Q2 FY2027 Form 10-Q,2026-08-26,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm,Items 1 and 2; statements and current report definitions,2026-12-05
+S19,SEC / NVIDIA,Q2 FY2027 earnings exhibit,2026-08-26,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm,quarter cash flow and FCF reconciliation,2026-12-05
+S20,SEC / NVIDIA,Q4 FY2025 earnings exhibit,2025-02-26,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm,Q4 FY2025 and FY2024 statements and FCF,2026-12-05
+S21,SEC / NVIDIA,Q1 FY2025 Form 10-Q,,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm,income statement and market revenue; pre-split EPS,2026-12-05
+S22,SEC / NVIDIA,Q2 FY2025 Form 10-Q,2024-08-28,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/nvda-20240728.htm,income statement restates Q1 comparative on 10-for-1 split basis,2026-12-05
+S23,SEC / NVIDIA,Q3 FY2025 Form 10-Q,2024-11-20,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/nvda-20241027.htm,reported income and balance sheet,2026-12-05
+S24,SEC / NVIDIA,Q1 FY2025 earnings exhibit,2024-05-22,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/q1fy25pr.htm,standalone quarter cash flow reconciliation,2026-12-05
+S25,SEC / NVIDIA,Q3 FY2025 earnings exhibit,2024-11-20,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000315/q3fy25pr.htm,Q2 and Q3 cash flow reconciliation and SBC,2026-12-05
+S26,SEC / NVIDIA,Q4 FY2024 CFO commentary,2024-02-21,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000028/q4fy24cfocommentary.htm,Q4 market platform Data Center,2026-12-05
+S27,SEC / NVIDIA,Q4 FY2024 earnings exhibit,2024-02-21,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000028/q4fy24pr.htm,FY2024 and FY2023 FCF,2026-12-05
+S28,SEC / NVIDIA,Q1 FY2026 Form 10-Q,2025-05-28,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm,income and cash flow; original quarter balance sheet,2026-12-05
+S29,SEC / NVIDIA,Q2 FY2026 Form 10-Q,2025-08-27,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm,income and balance sheet; comparative platform revenue,2026-12-05
+S30,Google Cloud,Ironwood TPU general availability,2025-11-06,https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads,vendor product announcement,2026-12-05
+S31,AWS,EC2 Trn3 UltraServers general availability,2025-12-02,https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/,vendor product announcement,2026-12-05
+S32,AMD,Instinct hardware support matrix,,https://instinct.docs.amd.com/projects/cluster-documentation/develop/reference/hardware-support.html,MI355X ROCm certified support; rolling technical documentation,2026-12-05
+S33,MLCommons,Training Explorer v6.1,2026-11-16,https://results.mlcommons.org/training,Closed Llama 3.1 8B; 1 node and 8 accelerators; Dell and Crusoe rows,2026-12-05
+S34,SEC,NVIDIA EDGAR company filings,,https://www.sec.gov/edgar/browse/?CIK=1045810,issuer CIK 1045810; search and verify subsequent filings separately,2026-12-05
+S35,SEC / NVIDIA,November 23 Form 8-K,2026-11-23,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm,Item 5.02; CEO reinstatement effective November 22,2026-12-05
+S36,NVIDIA,Vera Rubin platform announcement,2026-01-05,https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer,vendor product announced and vendor performance claims,2026-12-05

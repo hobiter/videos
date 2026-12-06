@@ -1,0 +1,26 @@
+{
+  "name": "ai-research-studio-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "check": "node --check src/ResearchVideo.ts && node --test test/prototype.test.js",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.tsx",
+    "compositions": "remotion compositions src/index.tsx",
+    "still": "remotion still src/index.tsx EP001 out/EP001-still.png --frame=470",
+    "render": "remotion render src/index.tsx EP001 out/EP001.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
