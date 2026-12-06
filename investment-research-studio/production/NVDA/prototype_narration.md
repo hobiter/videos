@@ -1,12 +1,19 @@
-# EP001 60 秒样片分镜与旁白
+# EP001 | English prototype narration
 
-配音词和屏幕字幕分开维护。当前样片安排为无声字幕版，最终试听时再录中文原声。所有画面由组件、文字和已核对的数据生成。
+The prototype is captioned and silent. These cues are the voiceover script for a later recording pass.
 
-| 时间 | 画面 | 旁白 |
-|---|---|---|
-| 00:00–00:09 | 英伟达投资研究标题 | 英伟达的优势能维持多久？可以先看三个问题。收入从哪儿来，客户迁移有多难，有多少可用的替代方案。 |
-| 00:09–00:26 | FY2024–FY2026 总收入与数据中心收入 | 到 FY2026，英伟达数据中心收入达到 1,937 亿美元，占公司收入近九成。两年之前还是 78%。所以评估英伟达的增长，数据中心几乎决定了整个模型的走向。 |
-| 00:26–00:44 | 平台优势与替代选择 | CUDA、软件库和机架集成有可能缩短上线时间。Google TPU、AWS Trainium 和 AMD 也提供了替代方案。用同一模型、同一质量标准，去比部署工时和每百万 token 成本。 |
-| 00:44–01:00 | 业绩披露与延期状态 | 2027 财年三季度，公司公布营收约 1,158 亿美元。12 月 4 日，公司披露财报内控重大缺陷，正式季报延期。下一步看季报、整改和调查披露。 |
+| Time | Narration |
+| --- | --- |
+| 00:00–00:04 | NVIDIA has become a giant in data center computing. |
+| 00:04–00:09 | How durable is its lead as rival chips improve? |
+| 00:09–00:14 | Data Center revenue rose from about $48 billion in fiscal 2024 |
+| 00:14–00:19 | to about $194 billion in fiscal 2026. |
+| 00:19–00:26 | By then, Data Center accounted for nearly 90% of NVIDIA’s revenue. |
+| 00:26–00:31 | NVIDIA offers CUDA software, accelerators and high-speed networking. |
+| 00:31–00:37 | Google TPU, AWS Trainium and AMD Instinct give buyers alternatives. |
+| 00:37–00:44 | Compare the cost of serving the same model at the same latency. |
+| 00:44–00:49 | NVIDIA reported roughly $116 billion in fiscal third-quarter revenue. |
+| 00:49–00:55 | On December 4, it filed a late notice and disclosed control weaknesses. |
+| 00:55–01:00 | As of December 5, the full quarterly filing was still pending. |
 
-屏幕字幕与引用随 src/ep001.json 发布。15 分钟原分镜仍在 storyboard.json。
+Source footers refer to [the research source registry](../../research/NVDA/sources.csv).

@@ -6,7 +6,7 @@ type SceneBase = {
   kicker: string;
   title: string;
   body: string;
-  caption: string;
+  captions: {at: number; text: string}[];
   status: string;
   sources: string[];
 };
@@ -40,7 +40,11 @@ export function validateEpisode(value: Episode): void {
   for (const scene of value.scenes) {
     const validRole = ['verified', 'analysis', 'question'].includes(scene.dataRole);
     const validSources = scene.sources.length > 0 && scene.sources.every((id) => /^S\d+$/.test(id));
-    if (!validRole || !validSources || !scene.caption || !Number.isInteger(scene.seconds) || scene.seconds < 1) {
+    const validCaptions = Array.isArray(scene.captions) && scene.captions.length > 0 && scene.captions[0].at === 0 &&
+      scene.captions.every(({at, text}, index) =>
+        Number.isInteger(at) && at >= 0 && at < scene.seconds && text.trim().length > 0 &&
+        (index === 0 || at > scene.captions[index - 1].at));
+    if (!validRole || !validSources || !validCaptions || !Number.isInteger(scene.seconds) || scene.seconds < 1) {
       throw new Error('Invalid scene or unverified data: ' + scene.title);
     }
     if (scene.kind === 'chart') {

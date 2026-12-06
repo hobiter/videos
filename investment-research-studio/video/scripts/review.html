@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP001 / NVIDIA · Video review</title>
+<style>
+  :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; color: #f4f7f5; background: #0a1210; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; width: min(96%, 1120px); padding: 24px 0; }
+  .stage { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #354743; border-radius: 12px; background: radial-gradient(ellipse at 90% 0%, #223f34, #0d1917 62%); }
+  .screen { position: absolute; inset: 0; padding: 4cqw 5.5cqw 3.2cqw; display: grid; grid-template-rows: auto 1fr auto auto; }
+  .meta, .sources { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; color: #bac6c1; font-size: 1.28cqw; }
+  .content { min-height: 0; padding-top: 4cqw; }
+  .headline { padding-top: 8.5cqw; }
+  .kicker, .tag { font-size: 1.3cqw; font-weight: 700; letter-spacing: .08em; color: #c5f267; }
+  h1 { margin: .6cqw 0 .8cqw; font-size: 3.8cqw; line-height: 1.08; letter-spacing: -.038em; }
+  .headline h1 { font-size: 5.2cqw; }
+  .body { color: #bac6c1; font-size: 1.65cqw; margin: 0; }
+  .chart { margin-top: 2cqw; }
+  .legend { color: #bac6c1; font-size: 1.25cqw; margin: 0 0 .7cqw; }
+  .accent { color: #c5f267; }
+  .row { display: grid; align-items: center; grid-template-columns: 9cqw 1fr 12cqw; gap: 1.3cqw; font-size: 1.45cqw; margin: .7cqw 0; font-variant-numeric: tabular-nums; }
+  .bar { height: 1.6cqw; background: #40514d; border-radius: .25cqw; overflow: hidden; }
+  .share { height: 100%; background: #c5f267; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5cqw; margin-top: 2.1cqw; }
+  article { background: #152522; padding: 1.55cqw 1.8cqw; border: 1px solid #354743; border-radius: .8cqw; }
+  h2 { font-size: 2.35cqw; margin: .35cqw 0; }
+  article p { margin: 0; font-size: 1.5cqw; color: #bac6c1; }
+  .caption { margin: 0 0 1.15cqw; min-height: 4.6cqw; display: grid; place-items: center; text-align: center; font-size: 1.7cqw; line-height: 1.25; padding: 0 3cqw; }
+  .sources { border-top: 1px solid #42534f; padding-top: 1cqw; }
+  .player { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 14px 0; }
+  button { color: inherit; background: #162622; border: 1px solid #40514d; border-radius: 7px; padding: 8px 12px; min-height: 36px; cursor: pointer; }
+  button:hover, button[aria-current="true"] { border-color: #c5f267; }
+  input { width: 100%; accent-color: #c5f267; }
+  output { font-variant-numeric: tabular-nums; font-size: .92rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<section class="stage" aria-label="Video preview">
+  <div class="screen">
+    <header class="meta"><span id="episode-label"></span><span id="snapshot-date"></span></header>
+    <div id="scene" class="content"></div>
+    <p id="caption" class="caption"></p>
+    <footer class="sources"><span id="status"></span><span id="source-ids"></span></footer>
+  </div>
+</section>
+<div class="player">
+  <button type="button" id="play">Play</button>
+  <input id="seek" type="range" min="0" step="1" value="0" aria-label="Video position">
+  <output for="seek" id="time"></output>
+</div>
+<nav id="chapters" aria-label="Scenes"></nav>
+<script id="episode-data" type="application/json">__EPISODE_JSON__</script>
+<script>
+  "use strict";
+  const data = JSON.parse(document.getElementById("episode-data").textContent);
+  const get = (id) => document.getElementById(id);
+  const text = (id, value) => { get(id).textContent = value; };
+  const node = (tag, value, className) => {
+    const element = document.createElement(tag);
+    if (value !== undefined) element.textContent = value;
+    if (className) element.className = className;
+    return element;
+  };
+  let duration = 0;
+  const timeline = data.scenes.map((scene) => {
+    const start = duration;
+    duration += scene.seconds;
+    return {scene, start};
+  });
+  const format = (seconds) => {
+    const whole = Math.floor(seconds);
+    return String(Math.floor(whole / 60)).padStart(2, "0") + ":" + String(whole % 60).padStart(2, "0");
+  };
+  const money = (value) => (value / 1000).toLocaleString("en-US", {
+    minimumFractionDigits: 1, maximumFractionDigits: 1
+  });
+  const clock = get("seek");
+  const play = get("play");
+  let position = 0;
+  let playing = false;
+  let startedAt = 0;
+  let request = 0;
+  let active = -1;
+  let barTracks = [];
+  text("episode-label", data.label);
+  text("snapshot-date", data.date);
+  clock.max = String(duration * 1000);
+  const buttons = timeline.map(({scene, start}) => {
+    const button = node("button", format(start) + "  " + scene.title);
+    button.type = "button";
+    button.addEventListener("click", () => seek(start));
+    get("chapters").append(button);
+    return button;
+  });
+  function showScene({scene}) {
+    const target = get("scene");
+    target.className = scene.kind === "headline" ? "content headline" : "content";
+    target.replaceChildren(node("p", scene.kicker, "kicker"), node("h1", scene.title), node("p", scene.body, "body"));
+    barTracks = [];
+    if (scene.kind === "chart") {
+      const chart = node("div", undefined, "chart");
+      const legend = node("p", undefined, "legend");
+      legend.append(node("span", "Data Center", "accent"), " / total revenue (USD billions)");
+      chart.append(legend);
+      const max = Math.max(...scene.rows.map((row) => row.total));
+      for (const {label, total, dataCenter} of scene.rows) {
+        const line = node("div", undefined, "row");
+        const track = node("div");
+        const bar = node("div", undefined, "bar");
+        const share = node("div", undefined, "share");
+        share.style.width = (100 * dataCenter / total) + "%";
+        bar.append(share);
+        track.append(bar);
+        const values = node("span");
+        values.append(node("span", money(dataCenter), "accent"), " / " + money(total));
+        line.append(node("span", label), track, values);
+        chart.append(line);
+        barTracks.push({bar, width: 100 * total / max});
+      }
+      target.append(chart);
+    }
+    if (scene.kind === "cards") {
+      const cards = node("div", undefined, "cards");
+      for (const card of scene.cards) {
+        const item = node("article");
+        item.append(node("div", card.tag, "tag"), node("h2", card.title), node("p", card.body));
+        cards.append(item);
+      }
+      target.append(cards);
+    }
+    text("status", scene.status);
+    text("source-ids", "Sources " + scene.sources.join(" / "));
+  }
+  function paint() {
+    const index = timeline.findLastIndex(({start}) => position >= start);
+    const item = timeline[index];
+    const local = position - item.start;
+    if (index !== active) {
+      active = index;
+      showScene(item);
+      buttons.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
+    }
+    const cue = item.scene.captions.findLast(({at}) => at <= local);
+    text("caption", cue?.text ?? "");
+    const progress = Math.min(local * 30 / 34, 1);
+    for (const {bar, width} of barTracks) bar.style.width = (width * progress) + "%";
+    clock.value = String(Math.round(position * 1000));
+    text("time", format(position) + " / " + format(duration));
+  }
+  function seek(seconds) {
+    position = Math.min(duration, Math.max(0, seconds));
+    if (playing) startedAt = performance.now() - position * 1000;
+    paint();
+  }
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(request);
+    play.textContent = position === duration ? "Replay" : "Play";
+  }
+  function tick(now) {
+    position = Math.min(duration, (now - startedAt) / 1000);
+    paint();
+    if (position === duration) pause();
+    else request = requestAnimationFrame(tick);
+  }
+  function toggle() {
+    if (playing) {
+      pause();
+      return;
+    }
+    if (position === duration) seek(0);
+    playing = true;
+    startedAt = performance.now() - position * 1000;
+    play.textContent = "Pause";
+    request = requestAnimationFrame(tick);
+  }
+  play.addEventListener("click", toggle);
+  clock.addEventListener("input", () => {
+    seek(Number(clock.value) / 1000);
+    if (!playing) play.textContent = position === duration ? "Replay" : "Play";
+  });
+  paint();
+</script>
+</body>
+</html>
