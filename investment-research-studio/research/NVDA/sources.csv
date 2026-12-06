@@ -1,0 +1,13 @@
+﻿id,publisher,title,published_date,url,scope,reviewed_as_of
+S01,NVIDIA,Q3 FY2027 earnings release,2026-11-17,https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/,company reported,2026-12-05
+S02,SEC / NVIDIA,8-K exhibit 99.1 earnings release,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm,primary filing; same issuer data as S01,2026-12-05
+S03,SEC / NVIDIA,CFO commentary,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm,primary issuer disclosure,2026-12-05
+S04,SEC / NVIDIA,NT 10-Q,2026-12-04,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm,primary issuer disclosure,2026-12-05
+S05,NVIDIA,Rubin architecture technical blog,,https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/,vendor claims; not independent,2026-12-05
+S06,NVIDIA,Data center products,,https://www.nvidia.com/en-us/data-center/products/,vendor portfolio,2026-12-05
+S07,AMD,ROCm compatibility matrix,,https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html,vendor documentation; version may change,2026-12-05
+S08,Google Cloud,Cloud TPU docs,,https://docs.cloud.google.com/tpu/docs,vendor documentation,2026-12-05
+S09,AWS,TorchNeuron native PyTorch public beta,2026-10 (day pending),https://aws.amazon.com/about-aws/whats-new/2026/10/aws-announce-native-pytorch-support-trainium/,vendor announcement,2026-12-05
+S10,MLCommons,Inference datacenter benchmark v6.1,,https://mlcommons.org/benchmarks/inference-datacenter/,independent benchmark framework; individual submissions need review,2026-12-05
+S11,SEC / NVIDIA,Supplemental financial information,2026-11-17,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm,located; detailed extraction pending,2026-12-05
+S12,MLCommons,Training v6.1 results,2026-11 (day pending),https://mlcommons.org/2026/11/mlperf-training-v6-1-results/,benchmark results source; matched comparison pending,2026-12-05

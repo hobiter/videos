@@ -1,0 +1,8 @@
+﻿claim_id,hypothesis,supporting_evidence,counterevidence_or_gap,source_ids,status,next_action
+C01,Large data center franchise,Q3 data center $107.6B; 110% YoY,Market share denominator unverified; concentrated exposure,S01;S03,supported scale only,Obtain independent share estimates
+C02,Full-stack moat,Rubin shipping; GPU CPU and network portfolio,Vendor claims do not establish relative TCO,S02;S05;S06,partially supported,Matched benchmark plus pricing
+C03,CUDA switching costs durable,Mature software stack hypothesis,ROCm support and TorchNeuron beta; TPU available,S07;S08;S09,open,Quantify migration cost and adoption
+C04,Inference can sustain growth,Rubin positioned for agents,Unit cost reductions and ASIC substitution may offset demand,S05;S10,open,Build demand elasticity model
+C05,Supply commitments create scale advantage,Supply commitments $390B,Contractual exposure to weak demand; memory concentration,S03,both sides supported in principle,Model commitment timing and downside
+C06,Governance risk is material,ICFR weaknesses and NT10-Q disclosed,Issuer says no historical financial misstatement from identified weaknesses,S04,disclosed; outcome unresolved,Check 10-Q and investigation updates
+C07,Valuation attractive,No verified valuation conclusion,Historical model and market quote incomplete,,blocked,Build financial forecast and reverse valuation

@@ -1,0 +1,47 @@
+﻿metric,period,value,unit,data_type,source_id,notes
+revenue,FY27 Q3,115.8,USD_B,reported,S02,rounded issuer data
+GAAP_gross_margin,FY27 Q3,74.8,percent,reported,S02,rounded issuer data
+GAAP_operating_income,FY27 Q3,77.5,USD_B,reported,S02,rounded issuer data
+GAAP_net_income,FY27 Q3,65.3,USD_B,reported,S02,rounded issuer data
+GAAP_diluted_EPS,FY27 Q3,2.7,USD_per_share,reported,S02,rounded issuer data
+revenue,FY27 Q2,96.2,USD_B,reported,S02,rounded issuer data
+GAAP_gross_margin,FY27 Q2,75.0,percent,reported,S02,rounded issuer data
+GAAP_operating_income,FY27 Q2,63.7,USD_B,reported,S02,rounded issuer data
+GAAP_net_income,FY27 Q2,59.7,USD_B,reported,S02,rounded issuer data
+GAAP_diluted_EPS,FY27 Q2,2.46,USD_per_share,reported,S02,rounded issuer data
+revenue,FY26 Q3,57.0,USD_B,reported,S02,rounded issuer data
+GAAP_gross_margin,FY26 Q3,73.4,percent,reported,S02,rounded issuer data
+GAAP_operating_income,FY26 Q3,36,USD_B,reported,S02,rounded issuer data
+GAAP_net_income,FY26 Q3,31.9,USD_B,reported,S02,rounded issuer data
+GAAP_diluted_EPS,FY26 Q3,1.3,USD_per_share,reported,S02,rounded issuer data
+data_center,FY27 Q3,107.6,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+data_center,FY27 Q2,89,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+data_center,FY26 Q3,51.2,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+hyperscale,FY27 Q3,60.1,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+hyperscale,FY27 Q2,48.7,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+hyperscale,FY26 Q3,35.1,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+ACIE,FY27 Q3,47.5,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+ACIE,FY27 Q2,40.3,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+ACIE,FY26 Q3,16.1,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+edge,FY27 Q3,8.2,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+edge,FY27 Q2,7.2,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+edge,FY26 Q3,5.8,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+compute_networking_segment,FY27 Q3,106,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+compute_networking_segment,FY27 Q2,88.3,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+compute_networking_segment,FY26 Q3,50.9,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+graphics_segment,FY27 Q3,9.8,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+graphics_segment,FY27 Q2,7.9,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+graphics_segment,FY26 Q3,6.1,USD_B,reported,S03,accounting segment if name ends with segment; otherwise market platform
+supply_capacity_commitments,FY27 Q3,390,USD_B,reported,S03,"future commitments, not current expense/debt/orders"
+cloud_service_commitments,FY27 Q3,28,USD_B,reported,S03,"future commitments, not current expense/debt/orders"
+data_center_leases_not_commenced,FY27 Q3,74,USD_B,reported,S03,"future commitments, not current expense/debt/orders"
+equity_investment_commitments,FY27 Q3,20,USD_B,reported,S03,"future commitments, not current expense/debt/orders"
+capex_commitments,FY27 Q3,6,USD_B,reported,S03,"future commitments, not current expense/debt/orders"
+total_future_commitments,FY27 Q3,518,USD_B,reported,S03,"future commitments, not current expense/debt/orders"
+supply_capacity_commitments,FY27 Q2,279,USD_B,reported,S03,prior quarter comparison from CFO commentary
+cloud_and_lease_commitments,FY27 Q2,74,USD_B,reported,S03,prior quarter comparison from CFO commentary
+cloud_and_lease_commitments,FY27 Q3,102,USD_B,reported,S03,
+data_center_revenue_share,FY27 Q3,92.92,percent,derived,S02;S03,ratio of rounded reported figures
+revenue_guidance_midpoint,FY27 Q4,130,USD_B,guidance,S02,+/-3%; extra week; no China DC compute revenue assumed
+gross_margin_guidance_low,FY27 Q4,71,percent,guidance,S02,
+gross_margin_guidance_high,FY27 Q4,72,percent,guidance,S02,

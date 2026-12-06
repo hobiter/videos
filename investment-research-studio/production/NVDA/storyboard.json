@@ -1,0 +1,63 @@
+{
+  "status": "planned_not_rendered",
+  "ticker": "NVDA",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "id": "intro",
+      "plannedDurationSeconds": 60,
+      "title": "核心问题与财报/股价",
+      "status": "research_pending"
+    },
+    {
+      "id": "leadership",
+      "plannedDurationSeconds": 90,
+      "title": "龙头地位与财务",
+      "status": "research_pending"
+    },
+    {
+      "id": "products",
+      "plannedDurationSeconds": 120,
+      "title": "产品与架构",
+      "status": "research_pending"
+    },
+    {
+      "id": "moat",
+      "plannedDurationSeconds": 180,
+      "title": "六层护城河",
+      "status": "research_pending"
+    },
+    {
+      "id": "competition",
+      "plannedDurationSeconds": 120,
+      "title": "竞争与TCO",
+      "status": "research_pending"
+    },
+    {
+      "id": "growth",
+      "plannedDurationSeconds": 120,
+      "title": "增长与客户资本开支",
+      "status": "research_pending"
+    },
+    {
+      "id": "risks",
+      "plannedDurationSeconds": 90,
+      "title": "治理、承诺与风险",
+      "status": "research_pending"
+    },
+    {
+      "id": "valuation",
+      "plannedDurationSeconds": 90,
+      "title": "三情景估值",
+      "status": "research_pending"
+    },
+    {
+      "id": "conclusion",
+      "plannedDurationSeconds": 30,
+      "title": "结论与跟踪",
+      "status": "research_pending"
+    }
+  ]
+}

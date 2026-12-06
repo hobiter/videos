@@ -1,0 +1,7 @@
+# First Codex task
+
+Read AGENTS.md, README.md, and research/NVDA/*.md. Preserve all source IDs and existing records. Continue Day 1 by checking the latest SEC filing status (snapshot cutoff 2026-12-05; separately label later updates), retrieving the FY2026 10-K and prior quarterly filings, extracting comparable 12-quarter actual data, and building source-linked competitor/benchmark research. Use official source URLs; if internet access is blocked, list precise URLs and missing fields instead of guessing. Inspect current reported segment/market-platform definitions. Reconcile rounded values and keep units explicit. Build a research gaps checklist and an automated CSV schema/consistency validator. Do not calculate a final investment rating yet.
+
+Then, only if the research work is complete enough, scaffold Remotion in a separate `video/` directory using the current official Remotion setup instructions. Implement a 60-second prototype using verified data or explicitly marked mock data, including source footers and Chinese captions. Run typecheck and render a local MP4; report actual test results. If a runtime or browser is unavailable, document that blocker. Do not publish, purchase services, or overwrite existing files without checking.
+
+Acceptance criteria: traceable sources, no unlabeled assumptions, consistent historical periods, tests and reproducible commands; commit locally if git and identity are configured, without pushing.
