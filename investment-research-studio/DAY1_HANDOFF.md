@@ -1,5 +1,17 @@
 # EP001 Day 1 handoff | December 5, 2026
 
+## EP002 continuation | December 5, 2026
+
+- Continued from the shared chat direction: silent, visual-first, short labels, more diagrams and motion, and a separate English oral script. Preserved EP001, the historical data, source IDs, and cutoff.
+- Added EP002 as a separate Remotion composition at 1920 × 1080, 30 fps, 1,800 frames. Five original animated SVG diagrams cover the platform stack, alternative paths, matched-workload criteria, total serving cost, and a conditional thesis test. No numerical performance estimates, financial claims, or rankings were introduced.
+- Reopened S06, S30, S31, and S32 for product landscape checks. The storyboard distinguishes vendor evidence from the analyst framework and records the limits of training references for serving comparisons. Comparable serving economics remain missing.
+- Wrote `production/NVDA/EP002_storyboard.md`. The new materials command generates the separate `EP002_oral_script.md` and 10-cue `video/out/EP002-en.srt` from the episode JSON. Captions are optional rather than burned into the default render.
+- Research validator passed with the existing nine rounding differences; all six video tests, TypeScript, composition discovery, and `git diff --check` passed.
+- Rendered `video/out/EP002.mp4` successfully. ffprobe confirms H.264 video only, 1920 × 1080, 30 fps, 60 seconds, 1,800 frames. A full `ffprobe -count_frames` decode read all 1,800 frames without reported errors. An initial ffmpeg null-output check could not select an encoder in the bundled build; the decoding check used ffprobe instead.
+- Rendered and visually inspected one settled frame from each scene (210, 570, 930, 1290, 1650). Labels, source footers, and diagrams fit. Stills are in `video/out/EP002-{stack,gates,cost,verdict}.png` and `EP002-still.png` (alternative paths).
+
+Owner pacing review and a complete visual playback pass remain open. Publication still requires the project's fresh SEC filing-status and rights/disclosure checks. No narration was recorded or publication performed. Valuation and rating remain pending.
+
 ## Local continuation | December 5, 2026
 
 - Verified repository write access by creating, reading, and removing a temporary file in the project root. The earlier write-access blocker below is historical and no longer applies.

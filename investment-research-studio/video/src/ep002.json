@@ -1,0 +1,11 @@
+{
+  "label": "EP002 / NVIDIA",
+  "date": "2026-12-05",
+  "scenes": [
+    {"kind":"stack","seconds":12,"title":"What keeps buyers here?","sources":["S06","S13"],"status":"Platform map · vendor disclosures","captions":[{"at":0,"text":"What keeps AI customers on NVIDIA as competing chips improve?"},{"at":6,"text":"Look at the software, accelerators, and networking together."}]},
+    {"kind":"routes","seconds":12,"title":"One workload. Several paths.","sources":["S06","S30","S31","S32"],"status":"Product landscape · no performance ranking","captions":[{"at":0,"text":"Google TPU, AWS Trainium, and AMD Instinct offer other paths."},{"at":6,"text":"Different software and systems make migration part of the comparison."}]},
+    {"kind":"gates","seconds":12,"title":"Match the test first.","sources":["S42","S45"],"status":"Analyst framework · serving comparisons remain open","captions":[{"at":0,"text":"For serving, compare the same model and quality at the latency customers need."},{"at":6,"text":"Then match demand, utilization, and available capacity."}]},
+    {"kind":"economics","seconds":12,"title":"Count the whole cost.","sources":["S06","S30","S31","S32"],"status":"Analyst framework · matched cost data pending","captions":[{"at":0,"text":"Count infrastructure, energy, operations, and the effort to migrate."},{"at":6,"text":"Divide by useful tokens delivered over the same period."}]},
+    {"kind":"verdict","seconds":12,"title":"The moat is a testable claim.","sources":["S06","S30","S31","S32","S42"],"status":"Research question · valuation and rating pending","captions":[{"at":0,"text":"If an alternative delivers lower total cost under those conditions, the moat may weaken."},{"at":6,"text":"Product announcements alone cannot settle that question. Comparable economics are still missing."}]}
+  ]
+}

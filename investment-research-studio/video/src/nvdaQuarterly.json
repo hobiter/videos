@@ -1,0 +1,74 @@
+[
+  {
+    "period": "24-Q4",
+    "revenue": 22103,
+    "ocf": 11499,
+    "fcf": 11217
+  },
+  {
+    "period": "25-Q1",
+    "revenue": 26044,
+    "ocf": 15345,
+    "fcf": 14936
+  },
+  {
+    "period": "25-Q2",
+    "revenue": 30040,
+    "ocf": 14489,
+    "fcf": 13483
+  },
+  {
+    "period": "25-Q3",
+    "revenue": 35082,
+    "ocf": 17629,
+    "fcf": 16787
+  },
+  {
+    "period": "25-Q4",
+    "revenue": 39331,
+    "ocf": 16628,
+    "fcf": 15519
+  },
+  {
+    "period": "26-Q1",
+    "revenue": 44062,
+    "ocf": 27414,
+    "fcf": 26135
+  },
+  {
+    "period": "26-Q2",
+    "revenue": 46743,
+    "ocf": 15365,
+    "fcf": 13449
+  },
+  {
+    "period": "26-Q3",
+    "revenue": 57006,
+    "ocf": 23750,
+    "fcf": 22089
+  },
+  {
+    "period": "26-Q4",
+    "revenue": 68127,
+    "ocf": 36190,
+    "fcf": 34902
+  },
+  {
+    "period": "27-Q1",
+    "revenue": 81615,
+    "ocf": 50344,
+    "fcf": 48554
+  },
+  {
+    "period": "27-Q2",
+    "revenue": 96221,
+    "ocf": 24077,
+    "fcf": 21341
+  },
+  {
+    "period": "27-Q3",
+    "revenue": 115844,
+    "ocf": 48253,
+    "fcf": 43777
+  }
+]

@@ -3,21 +3,38 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "check": "node --check src/ResearchVideo.ts && node --test test/prototype.test.js",
+    "check": "node --check src/ResearchVideo.ts && node --check src/VisualResearchVideo.ts && node --test test/*.test.js",
+    "ep002:materials": "node scripts/build-ep002-materials.mjs",
+    "ep002:still": "remotion still src/index.tsx EP002 out/EP002-still.png --frame=510",
+    "ep002:render": "remotion render src/index.tsx EP002 out/EP002.mp4 --codec=h264",
+    "ep002:intro": "remotion render src/index.tsx EP002Intro out/EP002-intro.mp4 --codec=h264",
+    "ep002:with-intro": "remotion render src/index.tsx EP002WithIntro out/EP002-with-intro.mp4 --codec=h264",
     "review": "node scripts/build-review.mjs",
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.tsx",
     "compositions": "remotion compositions src/index.tsx",
     "still": "remotion still src/index.tsx EP001 out/EP001-still.png --frame=470",
-    "render": "remotion render src/index.tsx EP001 out/EP001.mp4 --codec=h264"
+    "render": "remotion render src/index.tsx EP001 out/EP001.mp4 --codec=h264",
+    "longform:ch01-02:render": "remotion render src/index.tsx NVDAStudyCh01To02 out/NVDA-longform-ch01-02.mp4 --codec=h264",
+    "longform:full:render": "remotion render src/index.tsx NVDAStudyFull out/NVDA-study-full-narrated.mp4 --codec=h264",
+    "bull:render": "remotion render src/index.tsx NVDABullCase out/NVDA-bull-case.mp4 --codec=h264",
+    "rubin-demo:render": "remotion render src/index.tsx NVDARubinZoomDemo out/NVDA-rubin-zoom-demo.mp4 --codec=h264",
+    "buy-yt:still": "remotion still src/index.tsx NVDABuyYouTube out/NVDA-buy-yt-still.png --frame=27150",
+    "buy-yt:render": "remotion render src/index.tsx NVDABuyYouTube out/NVDA-is-a-buy-youtube.mp4 --codec=h264"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/three": "^0.187.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.548"
+    "remotion": "4.0.548",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "19.2.2",
