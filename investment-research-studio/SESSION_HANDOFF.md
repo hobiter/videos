@@ -4,7 +4,11 @@
 
 ---
 
-## 1. Current Snapshot (2026-12-05)
+## 1. Current Snapshot (2026-12-12)
+
+- **Last work block** — Codex, channel workflow design complete. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
+- **Current inventory** — 16 registrations in `video/src/index.tsx`. The table below is a historical reference. For current timings use source and the relevant media file.
+- **Latest local NVDA export by modification date** — Dec 10, `NVDABuyYouTube`, 38:26 in source, `video/out/NVDA-is-a-buy-youtube.mp4`. Inputs include `sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a` and `video/src/nvdaBuyCaptions.json`. Separate 10:06 narrated cut in `video/out/NVDA-study-full-narrated.mp4`. Publication status unknown.
 
 - **Workspace root**: `c:\Users\sunyo\Documents\GitHub\videos`
 - **Project root**: `investment-research-studio/`
@@ -16,9 +20,9 @@
 
 ---
 
-## 2. Remotion Compositions Inventory (`video/src/index.tsx`)
+## 2. Historical composition inventory (see §1 for newer cuts)
 
-All compositions run at **1920 × 1080, 30 fps**, silent video renders (narration/audio kept separate).
+Default format is **1920 × 1080, 30 fps**. Later narrated cuts include audio.
 
 | Composition ID | Duration | Lang | Source Files | Scenes / Scope | Rendered Outputs (`video/out/`) |
 | --- | --- | --- | --- | --- | --- |
@@ -86,12 +90,15 @@ npm.cmd run compositions
 
 1. **Git hygiene**: Decide how/when to commit the uncommitted EP002–EP005 and `NVDAStudyBoards` work (and verify `.gitignore` handles large `video/out/` media as intended).
 2. **`package.json` scripts**: Add convenience render/still scripts for `EP003Chinese`, `EP004Chinese`, `EP005Chinese`, and `NVDAStudyBoards` if needed.
-3. **Research & publication gates**: Comparable inference TCO data, formal 5-year valuation/DCF model, fresh SEC filing check (Q3 Form 10-Q status), narration recording, and rights/disclosure review remain open before publication.
-4. **Next production step**: Chapters 01–02 of the Chinese long-form video are now animated and rendered (`NVDA-longform-ch01-02.mp4`). Next natural steps: animate Chapters 03–04 (`产品与技术架构` + `六层护城河`), or review pacing / add Chinese voiceover & captions for Ch01–02.
+3. **Research and release** — Check current filings, rights, disclosures and the exact cut before publication. Revisit inference TCO and DCF if used. Existing Chinese recordings are available.
+4. **Next workflow pilot** — Use the episode brief for one new research question. Log owner minutes, revisions and full renders. For NVDA follow-ups identify the intended cut first. Chapters 03–09 already exist.
 
 ---
 
 ## 6. Session Log
+
+### 2026-12-12 (Codex — channel operations)
+- Added the shared workflow and reusable episode brief, updated the entry point and reconciled the snapshot against local source and export names. The proposed automation queue is design only. No scheduled jobs, API purchases or uploads were initiated.
 
 ### 2026-12-06 (Gemini — Integrated Owner's 10 Recorded Voice Tracks into 10m 06s Master Cut)
 - Audited all 10 owner recordings in `sourceMedia/NvNarrativeCH/` (`Nv00.m4a`, `Nv00001.m4a`, `NVDA02.m4a`, `nv03.m4a`–`Nv09.m4a`, total raw voice ~581.8s).

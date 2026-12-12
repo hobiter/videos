@@ -1,4 +1,8 @@
-# Continue EP001 Day 1
+# Hobite production entry
+
+Start with the current snapshot and open items in [SESSION_HANDOFF.md](SESSION_HANDOFF.md). Follow [AGENTS.md](AGENTS.md) and the [channel workflow](HOBITE_WORKFLOW.md). Use the [episode brief](production/EPISODE_TEMPLATE.md) for new work. Confirm the active composition and latest local files before editing. Preview changed scenes first. Reserve full renders for final delivery.
+
+## Historical EP001 Day 1 instructions
 
 Read AGENTS.md, README.md, MASTER_PLAN_NVDA.md, SESSION_HANDOFF.md, DAY1_HANDOFF.md, and the research/NVDA notes. Preserve all existing source IDs and records. Use the December 5, 2026 cutoff and label subsequent updates separately.
 
