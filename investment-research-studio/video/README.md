@@ -1,5 +1,24 @@
 # EP001 Remotion prototype
 
+## EP002 visual-first research cut
+
+The 22-second news introduction is available as `EP002Intro` in Studio and as the opening of `EP002WithIntro`. Run `npm.cmd run ep002:intro` or `npm.cmd run ep002:with-intro` to render the standalone or combined cut. The clips load the supplied assets directly from `../sourceMedia`. The [intro script and sources](../production/NVDA/EP002_intro_script.md) cover the opening 22 seconds of the combined cut, followed by the existing platform analysis.
+
+EP002 is a separate silent 60-second composition with five animated SVG diagrams and short English labels. EP001 remains available. Episode copy, timing, source IDs, and optional captions live in `src/ep002.json`; reusable visuals live in `src/VisualResearchVideo.ts`. Quantitative series are rejected by this diagram schema.
+
+```powershell
+npm.cmd run ep002:materials
+npm.cmd run check
+npm.cmd run typecheck
+npm.cmd run compositions
+npm.cmd run ep002:still
+npm.cmd run ep002:render
+```
+
+Outputs: `out/EP002.mp4`, `out/EP002-still.png`, and `out/EP002-en.srt`. The materials command also regenerates [the separate English oral script](../production/NVDA/EP002_oral_script.md) from the caption cues. See [the storyboard](../production/NVDA/EP002_storyboard.md) for evidence boundaries and review requirements. The default composition has no burned-in captions; set the `showCaptions` Studio prop to true for caption review.
+
+## EP001
+
 The 60-second composition runs at 1920 × 1080, 30 fps, and 1,800 frames. It has English on-screen text and timed captions. The [narration script](../production/NVDA/prototype_narration.md) follows the caption cues. The Remotion render is silent; an existing scratch WAV and narrated draft in `out/` are separate review artifacts awaiting listening review.
 
 From this directory in PowerShell with Node.js 24:
