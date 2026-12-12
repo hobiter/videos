@@ -1,3 +1,4 @@
+import {HobiteShell} from './components/HobiteShell.tsx';
 import React from 'react';
 import {AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {HobiteIntro} from './EP003Chinese.tsx';
@@ -64,43 +65,7 @@ function BullShell({
   overlayLayer?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const frame = useCurrentFrame();
-  const titleIn = ease(frame, 0, 22);
-  const progress = Math.min(1, (startSec + frame / 30) / bullTotalSeconds);
-
-  return (
-    <AbsoluteFill style={{background: C.bg, fontFamily: 'Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif'}}>
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'absolute', inset: 0}}>
-        <defs>
-          <radialGradient id="bull-bg" cx="80%" cy="20%" r="86%">
-            <stop stopColor="#193b52" />
-            <stop offset="1" stopColor="#08141f" />
-          </radialGradient>
-          <pattern id="bull-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M56 0H0V56" fill="none" stroke={C.sky} strokeOpacity=".08" />
-          </pattern>
-        </defs>
-        <rect width="1920" height="1080" fill="url(#bull-bg)" />
-        <rect width="1920" height="1080" fill="url(#bull-grid)" />
-      </svg>
-
-      {mediaLayer}
-
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'relative'}}>
-        <rect x="100" y="78" width="38" height="7" fill={C.lime} />
-        {tx(158, 95, scene.series, 30, C.ink, 750)}
-        <g opacity={titleIn} transform={`translate(0 ${16 * (1 - titleIn)})`}>
-          {tx(100, 214, scene.title, 78, C.ink, 850)}
-        </g>
-        {children}
-        <line x1="100" y1="974" x2="1820" y2="974" stroke={C.line} strokeWidth="2" />
-        {tx(100, 1025, scene.sources, 24, C.dim, 600)}
-        {tx(1820, 1025, 'hobite', 35, C.ink, 800, 'end')}
-        <rect x="0" y="1073" width={1920 * progress} height="7" fill={C.lime} />
-      </svg>
-      {overlayLayer}
-    </AbsoluteFill>
-  );
+  return <HobiteShell tag={scene.series} title={scene.title} source={scene.sources} startSec={startSec} totalSec={bullTotalSeconds} media={mediaLayer} overlay={overlayLayer}>{children}</HobiteShell>;
 }
 
 export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {

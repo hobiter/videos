@@ -1,3 +1,4 @@
+import {HobiteShell} from './components/HobiteShell.tsx';
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {HobiteIntro} from './EP003Chinese.tsx';
@@ -203,37 +204,7 @@ export function BlueprintShell({
   totalSec: number;
   children: React.ReactNode;
 }) {
-  const frame = useCurrentFrame();
-  const titleIn = ease(frame, 0, 22);
-  const progress = Math.min(1, (startSec + frame / 30) / totalSec);
-
-  return (
-    <AbsoluteFill style={{background: '#08141f', fontFamily: 'Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif'}}>
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080">
-        <defs>
-          <radialGradient id="lf-bg" cx="79%" cy="22%" r="84%">
-            <stop stopColor="#1a3b53" />
-            <stop offset="1" stopColor="#08141f" />
-          </radialGradient>
-          <pattern id="lf-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M56 0H0V56" fill="none" stroke={C.sky} strokeOpacity=".08" />
-          </pattern>
-        </defs>
-        <rect width="1920" height="1080" fill="url(#lf-bg)" />
-        <rect width="1920" height="1080" fill="url(#lf-grid)" />
-        <rect x="100" y="80" width="38" height="7" fill={C.lime} />
-        {tx(158, 97, beat.chapter, 31, C.ink, 700)}
-        <g opacity={titleIn} transform={`translate(0 ${18 * (1 - titleIn)})`}>
-          {tx(100, 226, beat.title, 82, C.ink, 850)}
-        </g>
-        {children}
-        <line x1="100" y1="974" x2="1820" y2="974" stroke={C.line} strokeWidth="2" />
-        {tx(100, 1025, beat.sources, 25, C.dim, 600)}
-        {tx(1820, 1025, 'hobite', 35, C.ink, 800, 'end')}
-        <rect x="0" y="1073" width={1920 * progress} height="7" fill={C.lime} />
-      </svg>
-    </AbsoluteFill>
-  );
+  return <HobiteShell tag={beat.chapter} title={beat.title} source={beat.sources} startSec={startSec} totalSec={totalSec} titleSize={82}>{children}</HobiteShell>;
 }
 
 export function Ch01PriceBeat() {

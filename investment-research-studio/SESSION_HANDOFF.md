@@ -6,17 +6,17 @@
 
 ## 1. Current Snapshot (2026-12-12)
 
-- **Last work block** — Codex, channel workflow design complete. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
+- **Last work block** — Codex, V1.1 workflow and local production tools implemented. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
 - **Current inventory** — 16 registrations in `video/src/index.tsx`. The table below is a historical reference. For current timings use source and the relevant media file.
-- **Latest local NVDA export by modification date** — Dec 10, `NVDABuyYouTube`, 38:26 in source, `video/out/NVDA-is-a-buy-youtube.mp4`. Inputs include `sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a` and `video/src/nvdaBuyCaptions.json`. Separate 10:06 narrated cut in `video/out/NVDA-study-full-narrated.mp4`. Publication status unknown.
+- **Latest local NVDA export by modification date** — Dec 10, `NVDABuyYouTube`, 38:26 in source, `video/out/NVDA-is-a-buy-youtube.mp4`. Inputs include `sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a` and `video/src/generated/nvdaBuyCaptions.json`. Separate 10:06 narrated cut in `video/out/NVDA-study-full-narrated.mp4`. Publication status unknown.
 
 - **Workspace root**: `c:\Users\sunyo\Documents\GitHub\videos`
 - **Project root**: `investment-research-studio/`
 - **Remotion project**: `investment-research-studio/video/` (`publicDir` set to `../sourceMedia` via `video/remotion.config.ts`)
 - **Research cutoff**: December 5, 2026 (preserve all existing `S##` source IDs; label any post-cutoff updates separately).
 - **Git status**:
-  - Last commit: `568a207` (`p1 first session of video` — covers `EP001` prototype and initial research/review tooling).
-  - **Uncommitted local work**: `EP002` (visual-first cut), `EP002Intro` / `EP002WithIntro`, `EP003Chinese`, `EP004Chinese`, `EP005Chinese`, `NVDAStudyBoards`, plus corresponding scripts under `production/NVDA/`, `video/remotion.config.ts`, `video/scripts/build-ep002-materials.mjs`, and `video/test/visual.test.js`.
+  - V1 baseline on p1-video at e1d416e. Check git status before taking ownership. Local media and video/out remain outside Git.
+  - Read generated JSON through a script, at most 10 relevant entries per query. Never load entire caption files into chat.
 
 ---
 
@@ -88,14 +88,19 @@ npm.cmd run compositions
 
 ## 5. Open Items & Pending Decisions
 
-1. **Git hygiene**: Decide how/when to commit the uncommitted EP002–EP005 and `NVDAStudyBoards` work (and verify `.gitignore` handles large `video/out/` media as intended).
-2. **`package.json` scripts**: Add convenience render/still scripts for `EP003Chinese`, `EP004Chinese`, `EP005Chinese`, and `NVDAStudyBoards` if needed.
+1. **Next episode** — Select scripted Mode A or continuous-recording Mode B. Register new composition assets and timing in video/scripts/episode-plan.mjs.
+2. **Automation backlog** — Scheduled research, automatic slide matching and folder watchers remain proposals. See HOBITE_WORKFLOW.md §6.
 3. **Research and release** — Check current filings, rights, disclosures and the exact cut before publication. Revisit inference TCO and DCF if used. Existing Chinese recordings are available.
 4. **Next workflow pilot** — Use the episode brief for one new research question. Log owner minutes, revisions and full renders. For NVDA follow-ups identify the intended cut first. Chapters 03–09 already exist.
 
 ---
 
 ## 6. Session Log
+
+### 2026-12-12 (Codex — Gemini review of PR #3, V1.1)
+- Added a shared HobiteShell, moved the existing captions intact to src/generated, and shared the 54-scene timeline with preflight. Use the commands in HOBITE_WORKFLOW.md §5 from video/.
+- npm check passed 6/6 and typecheck passed. Reviewed NVDABuyYouTube (54 frames) and NVDAStudyFull (35 frames) contact sheets. EP002WithIntro also generated 9 previews. Local Nv00.m4a smoke run produced 12 draft cues and 17 pauses. Verify recognition against voice before using any draft.
+- Output logs are in video/out/production.jsonl. Earlier MP4s predate these edits. Full export, scheduling and publication were outside this review.
 
 ### 2026-12-12 (Codex — channel operations)
 - Added the shared workflow and reusable episode brief, updated the entry point and reconciled the snapshot against local source and export names. The proposed automation queue is design only. No scheduled jobs, API purchases or uploads were initiated.

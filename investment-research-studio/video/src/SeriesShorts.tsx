@@ -1,7 +1,8 @@
+import {HobiteShell} from './components/HobiteShell.tsx';
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame} from 'remotion';
 import {HobiteIntro, RackAisle} from './EP003Chinese.tsx';
-import {capex, introSeconds, shortsLength, training} from './seriesShortsData.ts';
+import {capex, introSeconds, shortsLength, training, spendingStarts, moatStarts} from './seriesShortsData.ts';
 
 const c={ink:'#eef4f8', sky:'#67c8ff', lime:'#c5f267', teal:'#53e1cb', low:'#abc1d2', line:'#36566a', panel:'#14374e'};
 const label=(x:number,y:number,copy:string,size=38,fill=c.low,weight=650)=><text x={x} y={y} fontSize={size} fill={fill} fontWeight={weight}>{copy}</text>;
@@ -10,25 +11,10 @@ const pop=(f:number,delay=0,length=46)=>interpolate(f,[delay,delay+length],[0,1]
 const usd=(v:number)=>(v/1000).toFixed(1);
 
 function Shell({series,title,source,start,children}: {series: string; title: string; source: string; start:number; children:React.ReactNode}) {
-  const f=useCurrentFrame();
-  return <AbsoluteFill style={{background:'#08141f',fontFamily:'Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif'}}>
-    <svg width="1920" height="1080" viewBox="0 0 1920 1080">
-      <defs>
-        <radialGradient id="short-blue" cx="77%" cy="21%" r="81%"><stop stopColor="#19384a"/><stop offset="1" stopColor="#08141f"/></radialGradient>
-        <pattern id="short-grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#67c8ff" strokeOpacity=".08"/></pattern>
-        <clipPath id="rackWindow"><rect x="100" y="325" width="715" height="565" rx="16"/></clipPath>
-      </defs>
-      <rect width="1920" height="1080" fill="url(#short-blue)"/><rect width="1920" height="1080" fill="url(#short-grid)"/>
-      {rule(100,84,135,84,c.lime,6)}
-      {label(156,96,series,31,c.ink)}
-      {label(100,243,title,89,c.ink,850)}
-      {children}
-      {rule(100,976,1820,976)}
-      {label(100,1024,source,25)}
-      <text x="1820" y="1024" textAnchor="end" fontSize="35" fontWeight="700" fill={c.ink}>hobite</text>
-      <rect y="1073" width={1920*(start+f/30)/shortsLength} height="7" fill={c.lime}/>
-    </svg>
-  </AbsoluteFill>;
+  return <HobiteShell tag={series} title={title} source={source} startSec={start} totalSec={shortsLength} titleSize={89}>
+    <defs><clipPath id="rackWindow"><rect x="100" y="325" width="715" height="565" rx="16"/></clipPath></defs>
+    {children}
+  </HobiteShell>;
 }
 
 function Stream({d,p,stroke=c.sky}: {d:string;p:number;stroke?:string}) {
@@ -142,8 +128,8 @@ function Moat({part,start}: {part:number;start:number}) {
   </Shell>;
 }
 
-const spendingStarts=[4,12,26,36];
-const moatStarts=[4,14,30];
+
+
 
 export function EP004Chinese() {
   return <AbsoluteFill>

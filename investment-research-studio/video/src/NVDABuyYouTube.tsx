@@ -1,3 +1,5 @@
+import {HobiteShell, captionBottom} from './components/HobiteShell.tsx';
+import {buyScenes, buySeconds} from './nvdaBuyTimeline.ts';
 import React from 'react';
 import {
   AbsoluteFill,
@@ -33,9 +35,9 @@ import {
   Ch06AgentTokens,
 } from './NVDALongformCh03To09.tsx';
 import {restChapters} from './nvdaLongformRestData.ts';
-import captionsData from './nvdaBuyCaptions.json' with {type: 'json'};
+import captionsData from './generated/nvdaBuyCaptions.json' with {type: 'json'};
 
-export const nvdaBuyTotalSeconds = 2306;
+export const nvdaBuyTotalSeconds = buySeconds;
 export const nvdaBuyTotalFrames = nvdaBuyTotalSeconds * 30; // 69,180 frames
 
 interface CaptionSeg {
@@ -98,7 +100,7 @@ function SubtitleOverlay() {
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 104,
+        bottom: captionBottom,
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
@@ -142,49 +144,7 @@ function StageShell({
   globalStartSec: number;
   children: React.ReactNode;
 }) {
-  const f = useCurrentFrame();
-  const tIn = ease(f, 0, 22);
-  const progress = Math.min(1, (globalStartSec + f / 30) / nvdaBuyTotalSeconds);
-
-  return (
-    <AbsoluteFill style={{background: C.bg, fontFamily: 'Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif'}}>
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'absolute', inset: 0}}>
-        <defs>
-          <radialGradient id="yt-bg" cx="78%" cy="18%" r="86%">
-            <stop stopColor="#193b52" />
-            <stop offset="1" stopColor="#08141f" />
-          </radialGradient>
-          <pattern id="yt-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M56 0H0V56" fill="none" stroke={C.sky} strokeOpacity=".08" />
-          </pattern>
-        </defs>
-        <rect width="1920" height="1080" fill="url(#yt-bg)" />
-        <rect width="1920" height="1080" fill="url(#yt-grid)" />
-      </svg>
-
-      {children}
-
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'relative', pointerEvents: 'none'}}>
-        <rect x="96" y="64" width="38" height="7" fill={C.lime} />
-        <text x="152" y="80" fill={C.lime} fontSize="26" fontWeight="750">
-          {tag}
-        </text>
-        <g opacity={tIn} transform={`translate(0 ${14 * (1 - tIn)})`}>
-          <text x="96" y="148" fill={C.ink} fontSize={title.length > 28 ? 42 : 50} fontWeight="850">
-            {title}
-          </text>
-        </g>
-        <line x1="96" y1="984" x2="1824" y2="984" stroke={C.line} strokeWidth="2" />
-        <text x="96" y="1028" fill={C.dim} fontSize="22" fontWeight="600">
-          {source}
-        </text>
-        <text x="1824" y="1028" fill={C.ink} fontSize="30" fontWeight="800" textAnchor="end">
-          hobite
-        </text>
-        <rect x="0" y="1073" width={1920 * progress} height="7" fill={C.lime} />
-      </svg>
-    </AbsoluteFill>
-  );
+  return <HobiteShell tag={tag} title={title} source={source} startSec={globalStartSec} totalSec={nvdaBuyTotalSeconds} compact media={children} />;
 }
 
 function SlideShowcase({
@@ -220,7 +180,7 @@ function SlideShowcase({
           left: 96,
           top: 186,
           width: hasSidebar ? 1230 : 1728,
-          height: 760,
+          height: 1080 - captionBottom - 76 - 186,
           borderRadius: 18,
           overflow: 'hidden',
           border: '1px solid rgba(103, 200, 255, 0.28)',
@@ -250,7 +210,7 @@ function SlideShowcase({
             left: 1356,
             top: 186,
             width: 468,
-            height: 760,
+            height: 1080 - captionBottom - 76 - 186,
             display: 'flex',
             flexDirection: 'column',
             gap: 20,
@@ -515,67 +475,62 @@ function Rubin3DShowcaseScene({globalStartSec}: {globalStartSec: number}) {
 
 export function NVDABuyYouTube() {
   const sec = (s: number) => s * 30;
-  let cur = 0;
-  const add = (dur: number) => {
-    const start = cur;
-    cur += dur;
-    return {start, dur};
-  };
-
-  const s01Intro = add(8);
-  const s02Window = add(28);
-  const s03Cover = add(28);
-  const s04Position = add(44);
-  const s05Events = add(44);
-  const s06TechPE = add(46);
-  const s07PrimeFlow = add(47);
-  const s08Vix = add(40);
-  const s09Oil = add(75);
-  const s10Fed = add(35);
-  const s11SpEarn = add(30);
-  const s12FactSet = add(30);
-  const s13CapexChart = add(24);
-  const s14Demand = add(26);
-  const s15Gdp = add(27);
-  const s16Qqq1 = add(33);
-  const s17Qqq2 = add(33);
-  const s18Spring = add(62);
-  const s19Targets = add(85);
-  const s20Buyback = add(65);
-  const s21Hold240 = add(45);
-  const s22Moats = add(25);
-  const s23Comp = add(20);
-  const s24Rubin3D = add(22);
-  const s25Tech = add(28);
-  const s26Rack = add(25);
-  const s27SpaceX = add(55);
-  const s28Memphis = add(45);
-  const s29Payback = add(50);
-  const s30Margins = add(42);
-  const s31Buffer = add(43);
-  const s32CashCow = add(80);
-  const s33Google = add(75);
-  const s34Panic = add(85);
-  const s35Contrarian = add(75);
-  const s36History = add(65);
-  const s37Cost80 = add(60);
-  const s38HoldCalm = add(65);
-  const s39PriceBeat = add(50);
-  const s40Decade = add(35);
-  const s41Fin = add(35);
-  const s42NotMemory = add(75);
-  const s43Tokens = add(35);
-  const s44MoatsEnd = add(30);
-  const s45BearBase = add(45);
-  const s46BaseBull = add(45);
-  const s47ValTable = add(45);
-  const s48BullVal = add(45);
-  const s49Trades1 = add(30);
-  const s50Trades2 = add(20);
-  const s51Trades3 = add(20);
-  const s52Trades4 = add(20);
-  const s53Closing = add(46);
-  const s54Outro = add(15);
+  const [
+    s01Intro,
+    s02Window,
+    s03Cover,
+    s04Position,
+    s05Events,
+    s06TechPE,
+    s07PrimeFlow,
+    s08Vix,
+    s09Oil,
+    s10Fed,
+    s11SpEarn,
+    s12FactSet,
+    s13CapexChart,
+    s14Demand,
+    s15Gdp,
+    s16Qqq1,
+    s17Qqq2,
+    s18Spring,
+    s19Targets,
+    s20Buyback,
+    s21Hold240,
+    s22Moats,
+    s23Comp,
+    s24Rubin3D,
+    s25Tech,
+    s26Rack,
+    s27SpaceX,
+    s28Memphis,
+    s29Payback,
+    s30Margins,
+    s31Buffer,
+    s32CashCow,
+    s33Google,
+    s34Panic,
+    s35Contrarian,
+    s36History,
+    s37Cost80,
+    s38HoldCalm,
+    s39PriceBeat,
+    s40Decade,
+    s41Fin,
+    s42NotMemory,
+    s43Tokens,
+    s44MoatsEnd,
+    s45BearBase,
+    s46BaseBull,
+    s47ValTable,
+    s48BullVal,
+    s49Trades1,
+    s50Trades2,
+    s51Trades3,
+    s52Trades4,
+    s53Closing,
+    s54Outro,
+  ] = buyScenes;
 
   return (
     <AbsoluteFill style={{background: C.bg}}>

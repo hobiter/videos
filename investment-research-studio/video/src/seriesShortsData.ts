@@ -10,3 +10,7 @@ export const training = [
 
 export const shortsLength = 46;
 export const introSeconds = 4;
+
+export const spendingStarts=[4,12,26,36];
+
+export const moatStarts=[4,14,30];

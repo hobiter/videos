@@ -1,3 +1,4 @@
+import {HobiteShell} from './components/HobiteShell.tsx';
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame} from 'remotion';
 import {cashFlow, ep003Scenes, ep003Seconds, forwardPE, groqPayment, guidance, market, quarter} from './ep003.ts';
@@ -181,24 +182,11 @@ function Slide({scene, series = 'EP003  /  英伟达', duration = ep003Seconds, 
       </>;
   }
 
-  return <AbsoluteFill style={{fontFamily:'Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif',background:'#08141f'}}>
-    <svg viewBox="0 0 1920 1080" width="1920" height="1080">
-      <defs>
-        <radialGradient id="ep003-blue" cx="77%" cy="21%" r="81%"><stop stopColor="#19384a"/><stop offset="1" stopColor="#08141f"/></radialGradient>
-        <pattern id="ep003-grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#67c8ff" strokeOpacity=".08"/></pattern>
-        <clipPath id="rackWindow"><rect x="100" y="325" width="715" height="565" rx="16"/></clipPath>
-      </defs>
-      <rect width="1920" height="1080" fill="url(#ep003-blue)"/><rect width="1920" height="1080" fill="url(#ep003-grid)"/>
-      <rect x="100" y="81" width="35" height="6" fill={color.lime}/>
-      {label(157,98,series,color.white)}
-      {number(97,243,scene.title,color.white,89)}
-      {visual}
-      {line(100,976,1820,976)}
-      {label(100,1024,scene.sources,color.dim,25)}
-      <text x="1820" y="1024" textAnchor="end" fill={color.white} fontSize="35" fontWeight="700">hobite</text>
-      <rect y="1073" width={1920*(scene.start+frame/30)/duration} height="7" fill={color.lime}/>
-    </svg>
-  </AbsoluteFill>;
+  return <HobiteShell tag={series} title={scene.title} source={scene.sources}
+    startSec={scene.start} totalSec={duration} titleSize={89} frameOverride={frame}>
+    <defs><clipPath id="rackWindow"><rect x="100" y="325" width="715" height="565" rx="16"/></clipPath></defs>
+    {visual}
+  </HobiteShell>;
 }
 
 export function HobiteIntro({series,duration,stillFrame}: {series:string;duration:number;stillFrame?:number}) {
