@@ -4,21 +4,25 @@
 
 ---
 
-## 1. Current Snapshot (2026-12-05)
+## 1. Current Snapshot (2026-12-12)
+
+- **Last work block** — Gemini (Antigravity), V1.2 visual QA & workflow hardening on top of Codex's `bf3d27b`. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
+- **Current inventory** — 16 registrations in `video/src/index.tsx`. The table below is a historical reference. For current timings use source and the relevant media file.
+- **Latest local NVDA export by modification date** — Dec 10, `NVDABuyYouTube`, 38:26 in source, `video/out/NVDA-is-a-buy-youtube.mp4`. Inputs include `sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a` and `video/src/generated/nvdaBuyCaptions.json`. Separate 10:06 narrated cut in `video/out/NVDA-study-full-narrated.mp4`. Publication status unknown.
 
 - **Workspace root**: `c:\Users\sunyo\Documents\GitHub\videos`
 - **Project root**: `investment-research-studio/`
 - **Remotion project**: `investment-research-studio/video/` (`publicDir` set to `../sourceMedia` via `video/remotion.config.ts`)
 - **Research cutoff**: December 5, 2026 (preserve all existing `S##` source IDs; label any post-cutoff updates separately).
 - **Git status**:
-  - Last commit: `568a207` (`p1 first session of video` — covers `EP001` prototype and initial research/review tooling).
-  - **Uncommitted local work**: `EP002` (visual-first cut), `EP002Intro` / `EP002WithIntro`, `EP003Chinese`, `EP004Chinese`, `EP005Chinese`, `NVDAStudyBoards`, plus corresponding scripts under `production/NVDA/`, `video/remotion.config.ts`, `video/scripts/build-ep002-materials.mjs`, and `video/test/visual.test.js`.
+  - V1 baseline on p1-video at e1d416e. Check git status before taking ownership. Local media and video/out remain outside Git.
+  - Read generated JSON through a script, at most 10 relevant entries per query. Never load entire caption files into chat.
 
 ---
 
-## 2. Remotion Compositions Inventory (`video/src/index.tsx`)
+## 2. Historical composition inventory (see §1 for newer cuts)
 
-All compositions run at **1920 × 1080, 30 fps**, silent video renders (narration/audio kept separate).
+Default format is **1920 × 1080, 30 fps**. Later narrated cuts include audio.
 
 | Composition ID | Duration | Lang | Source Files | Scenes / Scope | Rendered Outputs (`video/out/`) |
 | --- | --- | --- | --- | --- | --- |
@@ -84,14 +88,27 @@ npm.cmd run compositions
 
 ## 5. Open Items & Pending Decisions
 
-1. **Git hygiene**: Decide how/when to commit the uncommitted EP002–EP005 and `NVDAStudyBoards` work (and verify `.gitignore` handles large `video/out/` media as intended).
-2. **`package.json` scripts**: Add convenience render/still scripts for `EP003Chinese`, `EP004Chinese`, `EP005Chinese`, and `NVDAStudyBoards` if needed.
-3. **Research & publication gates**: Comparable inference TCO data, formal 5-year valuation/DCF model, fresh SEC filing check (Q3 Form 10-Q status), narration recording, and rights/disclosure review remain open before publication.
-4. **Next production step**: Chapters 01–02 of the Chinese long-form video are now animated and rendered (`NVDA-longform-ch01-02.mp4`). Next natural steps: animate Chapters 03–04 (`产品与技术架构` + `六层护城河`), or review pacing / add Chinese voiceover & captions for Ch01–02.
+1. **Next episode** — Select scripted Mode A or continuous-recording Mode B. Register new composition assets and timing in video/scripts/episode-plan.mjs.
+2. **Automation backlog** — Scheduled research, automatic slide matching and folder watchers remain proposals. See HOBITE_WORKFLOW.md §6.
+3. **Research and release** — Check current filings, rights, disclosures and the exact cut before publication. Revisit inference TCO and DCF if used. Existing Chinese recordings are available.
+4. **Next workflow pilot** — Use the episode brief for one new research question. Log owner minutes, revisions and full renders. For NVDA follow-ups identify the intended cut first. Chapters 03–09 already exist.
 
 ---
 
 ## 6. Session Log
+
+### 2026-12-12 (Gemini — V1.2 Vision QA fixes, Mode B PPTX/Caption CLIs & Workflow Tests)
+- Multimodal contact-sheet QA caught and fixed two visual bugs: (1) reused `NVDABullCase` scenes inside `NVDABuyYouTube` had pinned 100% progress bars because `BullShell` hardcoded `bullTotalSeconds` (`95s`) instead of accepting `totalSec`; (2) `EP005Chinese` (`SeriesShorts.tsx`) still rendered a forbidden `"待核验"` placeholder on screen (replaced with `"TCO ÷ 有效输出"`). Also improved mixed uppercase/symbol/CJK width estimation in `HobiteShell.tsx`.
+- Stamped `#NN F####` scene/frame badges onto `preflight.mjs` contact-sheet tiles, added container-duration fallback in `probe()`, and tightened `episode-plan.mjs` so `EP003`–`EP005`, `NVDAStudyBoards`, and `NVDARubinZoomDemo` enforce exact source durations rather than silently stretching to `durationInFrames`.
+- Completed Mode B local CLI tooling: expanded `ingest_audio.py` with multi-thread CPU execution and 30+ domain/ASR homophone corrections, added `scripts/query_captions.py` (`npm.cmd run captions`, hard-capped at ≤10 rows), added `scripts/ingest_pptx.py` (`npm.cmd run ingest:pptx`, extracts PPTX media + dimensions + speaker notes to `slides.md`), and added `video/test/workflow.test.js` (`npm.cmd run check` now passes 9/9).
+
+### 2026-12-12 (Codex — Gemini review of PR #3, V1.1)
+- Added a shared HobiteShell, moved the existing captions intact to src/generated, and shared the 54-scene timeline with preflight. Use the commands in HOBITE_WORKFLOW.md §5 from video/.
+- npm check passed 6/6 and typecheck passed. Reviewed NVDABuyYouTube (54 frames) and NVDAStudyFull (35 frames) contact sheets. EP002WithIntro also generated 9 previews. Local Nv00.m4a smoke run produced 12 draft cues and 17 pauses. Verify recognition against voice before using any draft.
+- Output logs are in video/out/production.jsonl. Earlier MP4s predate these edits. Full export, scheduling and publication were outside this review.
+
+### 2026-12-12 (Codex — channel operations)
+- Added the shared workflow and reusable episode brief, updated the entry point and reconciled the snapshot against local source and export names. The proposed automation queue is design only. No scheduled jobs, API purchases or uploads were initiated.
 
 ### 2026-12-06 (Gemini — Integrated Owner's 10 Recorded Voice Tracks into 10m 06s Master Cut)
 - Audited all 10 owner recordings in `sourceMedia/NvNarrativeCH/` (`Nv00.m4a`, `Nv00001.m4a`, `NVDA02.m4a`, `nv03.m4a`–`Nv09.m4a`, total raw voice ~581.8s).

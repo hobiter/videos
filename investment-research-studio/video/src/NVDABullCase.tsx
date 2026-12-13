@@ -1,3 +1,4 @@
+import {HobiteShell} from './components/HobiteShell.tsx';
 import React from 'react';
 import {AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {HobiteIntro} from './EP003Chinese.tsx';
@@ -54,56 +55,22 @@ function tx(
 function BullShell({
   scene,
   startSec,
+  totalSec = bullTotalSeconds,
   mediaLayer,
   overlayLayer,
   children,
 }: {
   scene: BullSceneMeta;
   startSec: number;
+  totalSec?: number;
   mediaLayer?: React.ReactNode;
   overlayLayer?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const frame = useCurrentFrame();
-  const titleIn = ease(frame, 0, 22);
-  const progress = Math.min(1, (startSec + frame / 30) / bullTotalSeconds);
-
-  return (
-    <AbsoluteFill style={{background: C.bg, fontFamily: 'Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif'}}>
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'absolute', inset: 0}}>
-        <defs>
-          <radialGradient id="bull-bg" cx="80%" cy="20%" r="86%">
-            <stop stopColor="#193b52" />
-            <stop offset="1" stopColor="#08141f" />
-          </radialGradient>
-          <pattern id="bull-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M56 0H0V56" fill="none" stroke={C.sky} strokeOpacity=".08" />
-          </pattern>
-        </defs>
-        <rect width="1920" height="1080" fill="url(#bull-bg)" />
-        <rect width="1920" height="1080" fill="url(#bull-grid)" />
-      </svg>
-
-      {mediaLayer}
-
-      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'relative'}}>
-        <rect x="100" y="78" width="38" height="7" fill={C.lime} />
-        {tx(158, 95, scene.series, 30, C.ink, 750)}
-        <g opacity={titleIn} transform={`translate(0 ${16 * (1 - titleIn)})`}>
-          {tx(100, 214, scene.title, 78, C.ink, 850)}
-        </g>
-        {children}
-        <line x1="100" y1="974" x2="1820" y2="974" stroke={C.line} strokeWidth="2" />
-        {tx(100, 1025, scene.sources, 24, C.dim, 600)}
-        {tx(1820, 1025, 'hobite', 35, C.ink, 800, 'end')}
-        <rect x="0" y="1073" width={1920 * progress} height="7" fill={C.lime} />
-      </svg>
-      {overlayLayer}
-    </AbsoluteFill>
-  );
+  return <HobiteShell tag={scene.series} title={scene.title} source={scene.sources} startSec={startSec} totalSec={totalSec} media={mediaLayer} overlay={overlayLayer}>{children}</HobiteShell>;
 }
 
-export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function WindowScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 450], [1.0, 1.04], {extrapolateRight: 'clamp'});
   const drawdown = ((bullProjections.closePrice / bullProjections.peakClose - 1) * 100).toFixed(1);
@@ -137,7 +104,7 @@ export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 
   return (
-    <BullShell scene={scene} startSec={startSec} overlayLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} overlayLayer={media}>
       {cards.map((card, i) => {
         const y = 274 + i * 222;
         const p = ease(f, 36 + i * 40, 32);
@@ -154,7 +121,7 @@ export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 }
 
-export function FinancialsScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function FinancialsScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const baseY = 826;
   const maxVal = 125;
@@ -172,7 +139,7 @@ export function FinancialsScene({scene, startSec}: {scene: BullSceneMeta; startS
   const fcfP = ease(f, 150, 76);
 
   return (
-    <BullShell scene={scene} startSec={startSec}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec}>
       <rect x="100" y="268" width="1166" height="656" rx="16" fill={C.panelDeep} stroke={C.line} strokeWidth="2" />
       <rect x="1296" y="268" width="524" height="656" rx="16" fill={C.panelDeep} stroke={C.lime} strokeWidth="2" />
 
@@ -286,7 +253,7 @@ export function FinancialsScene({scene, startSec}: {scene: BullSceneMeta; startS
   );
 }
 
-export function DemandScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function DemandScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 420], [1.0, 1.035], {extrapolateRight: 'clamp'});
 
@@ -319,7 +286,7 @@ export function DemandScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   ];
 
   return (
-    <BullShell scene={scene} startSec={startSec} overlayLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} overlayLayer={media}>
       {metrics.map((m, i) => {
         const y = 274 + i * 222;
         const p = ease(f, 34 + i * 44, 32);
@@ -336,7 +303,7 @@ export function DemandScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 }
 
-export function TechScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function TechScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
 
   const media = (
@@ -365,7 +332,7 @@ export function TechScene({scene, startSec}: {scene: BullSceneMeta; startSec: nu
   );
 
   return (
-    <BullShell scene={scene} startSec={startSec} mediaLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} mediaLayer={media}>
       <rect x="100" y="274" width="1164" height="646" rx="16" fill={C.panelDeep} stroke={C.line} strokeWidth="2" />
       <rect x="140" y="308" width="22" height="22" rx="4" fill={C.sky} />
       {tx(174, 328, 'GB200 NVL72 (Blackwell)', 26, C.sky, 750)}
@@ -417,7 +384,7 @@ export function TechScene({scene, startSec}: {scene: BullSceneMeta; startSec: nu
   );
 }
 
-export function QuotesScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function QuotesScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 390], [1.0, 1.05], {extrapolateRight: 'clamp'});
 
@@ -450,7 +417,7 @@ export function QuotesScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 
   return (
-    <BullShell scene={scene} startSec={startSec} mediaLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} mediaLayer={media}>
       <g opacity={ease(f, 16, 24)}>
         {tx(132, 852, 'Jensen Huang · NVIDIA', 34, C.ink, 800)}
         {tx(132, 892, 'AI Infrastructure & Agentic Computing', 23, C.lime, 700)}
@@ -477,14 +444,14 @@ export function QuotesScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 }
 
-export function ValuationScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function ValuationScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const baseY = 826;
   const maxFcf = 105;
   const maxH = 360;
 
   return (
-    <BullShell scene={scene} startSec={startSec}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec}>
       <rect x="100" y="274" width="900" height="644" rx="16" fill={C.panelDeep} stroke={C.lime} strokeWidth="2" />
       <rect x="1036" y="274" width="784" height="644" rx="16" fill={C.panelDeep} stroke={C.line} strokeWidth="2" />
 

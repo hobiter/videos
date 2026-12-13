@@ -13,7 +13,7 @@ export const newsIntro = {
   selloff: {
     frames: 7 * fps,
     date: 'DEC 04, 2026',
-    image: 'NVDACrushed.jpg',
+    image: 'NvdaTech/NVDACrushed.jpg',
     close: '$138.81',
     change: '−7.81%',
     source: 'S39 / S40 · Regular-session close',
