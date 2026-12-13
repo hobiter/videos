@@ -1,3 +1,4 @@
+import story from '../src/tsmStory.json' with {type:'json'};
 import {episode} from '../src/episode.ts';
 import {visualEpisode} from '../src/visualEpisode.ts';
 import {ep003Scenes, ep003Seconds} from '../src/ep003.ts';
@@ -7,6 +8,8 @@ import {buyScenes} from '../src/nvdaBuyTimeline.ts';
 import {bullIntroSeconds, bullScenes} from '../src/nvdaBullData.ts';
 import {chapter01Beats, chapter02Beats, coldOpenSeconds, longformIntroSeconds, bumperSeconds} from '../src/nvdaLongformData.ts';
 import {restChapters} from '../src/nvdaLongformRestData.ts';
+import {tsmPreviewBoardSeconds, tsmPreviewCount} from '../src/tsmData.ts';
+import {images as weekImages, mwBoardCount, mwBoardSeconds} from '../src/marketWeekData.ts';
 
 export function episodePlan({id, fps, durationInFrames}) {
   const audio = [];
@@ -28,7 +31,17 @@ export function episodePlan({id, fps, durationInFrames}) {
     media.push(file);
     lengths.forEach(add);
   };
-  if (id === 'NVDABuyYouTube') {
+  if (id === 'MarketWeekPreviewBoards') {
+    media.push(...Object.values(weekImages));
+    for (let i = 0; i < mwBoardCount; i++) add(mwBoardSeconds);
+  } else if (id === 'TSMStory') {
+    const assets = story.map(s => s.visual).filter(file => file.includes('/'));
+    media.push(...new Set(assets));
+    story.forEach(() => add(6));
+  } else if (id === 'TSMPreviewBoards') {
+    media.push('TsmD04/image2.png', 'TsmD07/image2.png');
+    for (let i = 0; i < tsmPreviewCount; i++) add(tsmPreviewBoardSeconds);
+  } else if (id === 'NVDABuyYouTube') {
     media.push('NvdaBuyPptx', 'NvdaBull', 'NvdaTech');
     audio.push({file:'NvdaBuyPptx/IsNVDAaBuy.m4a', seconds:durationInFrames/fps});
     buyScenes.forEach(scene => add(scene.dur));

@@ -78,7 +78,7 @@ function moveOutput(src, dest) {
 }
 
 const {values: args} = parseArgs({options: {
-  comp: {type:'string'}, output: {type:'string'}, frame: {type:'string'},
+  clean: {type:'boolean'}, comp: {type:'string'}, output: {type:'string'}, frame: {type:'string'},
   render: {type:'boolean'}, check: {type:'boolean'},
 }});
 const id = args.comp ?? 'EP001';
@@ -141,7 +141,7 @@ async function contactSheet(options,frames) {
     const tx = (i%cols)*480;
     const ty = Math.floor(i/cols)*270;
     PNG.bitblt(image,sheet,0,0,480,270,tx,ty);
-    stampBadge(sheet, tx, ty, `#${String(i + 1).padStart(2, '0')} F${frame}`);
+    if (!args.clean) stampBadge(sheet, tx, ty, `#${String(i + 1).padStart(2, '0')} F${frame}`);
   }
   fs.writeFileSync(path.join(temp,'result.png'), PNG.sync.write(sheet));
 }

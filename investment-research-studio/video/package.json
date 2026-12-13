@@ -26,6 +26,8 @@
     "buy-yt:still": "node scripts/preflight.mjs --comp=NVDABuyYouTube --frame=27150 --output=out/NVDA-buy-yt-still.png",
     "buy-yt:render": "node scripts/preflight.mjs --render --comp=NVDABuyYouTube --output=out/NVDA-is-a-buy-youtube.mp4",
     "preflight": "node scripts/preflight.mjs",
+    "slides:export": "node scripts/export-slides.mjs",
+    "slides:pptx": "python scripts/build_pptx.py",
     "ingest": "python scripts/ingest_audio.py",
     "ingest:pptx": "python scripts/ingest_pptx.py",
     "captions": "python scripts/query_captions.py"

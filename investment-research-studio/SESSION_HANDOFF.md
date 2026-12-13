@@ -6,8 +6,11 @@
 
 ## 1. Current Snapshot (2026-12-12)
 
-- **Last work block** — Gemini (Antigravity), V1.2 visual QA & workflow hardening on top of Codex's `bf3d27b`. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
-- **Current inventory** — 16 registrations in `video/src/index.tsx`. The table below is a historical reference. For current timings use source and the relevant media file.
+标题、封面、章节和分镜只陈述可核实的事实，禁用问句、反问、情绪词和模型观点。投资判断与个人口播由 hobite 本人提供。能用图表表达就省去文案，画面只保留必要的数据、标注、单位、日期、来源和 hobite 署名。纯实景可无标题。
+
+- **Market week 12/14–18** — [16-shot review](video/out/MarketWeekPreviewBoards/contact.png) and [recording cues](production/MarketWeek-2026-12-14/CUE_CARDS.md). Use MarketWeekPreviewBoards with --clean. Preview timing only.
+- **Current TSM cut** — Codex, [36 visual cues](production/TSM/CUE_CARDS_V2.md), Remotion `TSMStory`. [Contact sheet](video/out/TSMStory/contact.png). Six seconds per board is preview timing only. Original TSMPreviewBoards remains for comparison. Align to the owner's next recording before export.
+- **Current inventory** — 19 registrations. Gemini can use video/src/tsmStory.json and video/src/TSMStory.tsx. Customer evidence TS11–TS16 lives in research/TSM/sources.csv.
 - **Latest local NVDA export by modification date** — Dec 10, `NVDABuyYouTube`, 38:26 in source, `video/out/NVDA-is-a-buy-youtube.mp4`. Inputs include `sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a` and `video/src/generated/nvdaBuyCaptions.json`. Separate 10:06 narrated cut in `video/out/NVDA-study-full-narrated.mp4`. Publication status unknown.
 
 - **Workspace root**: `c:\Users\sunyo\Documents\GitHub\videos`
@@ -57,6 +60,7 @@ Default format is **1920 × 1080, 30 fps**. Later narrated cuts include audio.
 - **Owner Editorial Rules (CRITICAL — apply to all future videos)**:
   - **NEVER display "待核验" / "TBD" / unverified placeholders on screen.** Either verify and present the number, or omit the metric.
   - **Data, charts, and real imagery first; minimize prose/literature on screen** (the owner will narrate commentary).
+  - **NO question titles and NO AI opinions on screen**: Titles must state facts only (never use `?` / `？` in slide/scene titles). Do not render AI commentary, jokes, or prose explanations—keep only data, charts, and primary visuals.
   - **Buy-NVDA focus**: emphasize 12-quarter Revenue/OCF/FCF + FY2028 projections, concrete hardware/rack technical superiority (GB200 NVL72 -> Vera Rubin NVL72), and authoritative internet/industry quotes.
   - **Hobite branding**: `hobite.vecel.app` uses the exact same pill-badge theme as YouTube, Xiaohongshu, X, and Email in `HobiteIntro`.
   - **Valuation page title**: Do NOT use "反推需要多少盈利"; use clean forward valuation framing (`估值与前瞻倍数`).
@@ -88,7 +92,7 @@ npm.cmd run compositions
 
 ## 5. Open Items & Pending Decisions
 
-1. **Next episode** — Select scripted Mode A or continuous-recording Mode B. Register new composition assets and timing in video/scripts/episode-plan.mjs.
+1. **`TSMStudy` (Investment Research 02 — Mode B)** — Round 1 ready (`research/TSM/validate.py` PASS, `video/out/TSMPreviewBoards/contact.png` + `board-01..04.png`, `production/TSM/brief.md`, `production/TSM/CUE_CARDS.md`). Next: owner reviews the 4 direction boards (or adjusts scenario parameters), records one continuous `.m4a` using `CUE_CARDS.md`, then AI expands the remaining 8 boards and aligns to voice.
 2. **Automation backlog** — Scheduled research, automatic slide matching and folder watchers remain proposals. See HOBITE_WORKFLOW.md §6.
 3. **Research and release** — Check current filings, rights, disclosures and the exact cut before publication. Revisit inference TCO and DCF if used. Existing Chinese recordings are available.
 4. **Next workflow pilot** — Use the episode brief for one new research question. Log owner minutes, revisions and full renders. For NVDA follow-ups identify the intended cut first. Chapters 03–09 already exist.
@@ -96,6 +100,23 @@ npm.cmd run compositions
 ---
 
 ## 6. Session Log
+
+### 2026-12-12 · MarketWeek 编辑规则
+
+16 镜使用事实标题与数据提示，按作者录音定时。旧文案和其他项目早期示例均以顶部最新规则为准。
+
+### 2026-12-12 (Codex — MarketWeek revision)
+- Rebuilt the 16 shots around the Friday KRE / SOXX divergence, corrected lending categories and KRE close. Verified the clean sheet, typecheck and nine checks. Awaiting narration.
+
+
+### 2026-12-12 (Codex — TSM storyboard V2)
+- Created 36 preview shots. Keep the 19% / 17% customers anonymous. Use the V2 cues for recording. No full render.
+
+
+### 2026-12-12 (Gemini — Started `TSMStudy` Round 1 from `production/TSM/PLAN.md` on `p2-tsm`)
+- Built primary TSM research dataset under `research/TSM/` (`sources.csv` `TS01`–`TS10`, `financial_history.csv` covering 2021–2025 annuals & 4Q23–3Q26 12 quarters in NT$B, `valuation_scenarios.csv` with 1:5 ADS parity `$316.04` vs `$330.97` and 5-year dividend-inclusive IRR, verified by `python research/TSM/validate.py`).
+- Extracted Drive semiconductor decks `D00`, `D01`, `D04`, `D06`, `D07` via `ingest_pptx.py` into `sourceMedia/TsmD00..TsmD07/` (104 media files + slide manifests).
+- Created `production/TSM/brief.md`, `production/TSM/CUE_CARDS.md` (12-scene Mode B speaking prompts), and `TSMPreviewBoards` (4 core direction boards: 3Q26 FCF waterfall, 2nm GAA & good-die economics, CoWoS compound-yield bottleneck, 5-year IRR & 4 risk paths). `npm.cmd run check` 9/9 and `typecheck` passed.
 
 ### 2026-12-12 (Gemini — V1.2 Vision QA fixes, Mode B PPTX/Caption CLIs & Workflow Tests)
 - Multimodal contact-sheet QA caught and fixed two visual bugs: (1) reused `NVDABullCase` scenes inside `NVDABuyYouTube` had pinned 100% progress bars because `BullShell` hardcoded `bullTotalSeconds` (`95s`) instead of accepting `totalSec`; (2) `EP005Chinese` (`SeriesShorts.tsx`) still rendered a forbidden `"待核验"` placeholder on screen (replaced with `"TCO ÷ 有效输出"`). Also improved mixed uppercase/symbol/CJK width estimation in `HobiteShell.tsx`.

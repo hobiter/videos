@@ -1,3 +1,5 @@
+import {TSMStory} from './TSMStory.tsx';
+import story from './tsmStory.json' with {type:'json'};
 import React from 'react';
 import {AbsoluteFill, Composition, Sequence, registerRoot} from 'remotion';
 import {episode, fps, getDuration, size} from './episode.ts';
@@ -19,6 +21,10 @@ import {fullLongformSeconds, NVDAStudyCh03To09, NVDAStudyFull} from './NVDALongf
 import {restTotalSeconds} from './nvdaLongformRestData.ts';
 import {NVDARubinZoomDemo, rubinZoomFrames} from './NVDARubinZoomDemo.tsx';
 import {NVDABuyYouTube, nvdaBuyTotalFrames} from './NVDABuyYouTube.tsx';
+import {TSMPreviewBoards} from './TSMPreviewBoards.tsx';
+import {tsmPreviewTotalSeconds} from './tsmData.ts';
+import {MarketWeekPreviewBoards} from './MarketWeekPreviewBoards.tsx';
+import {mwTotalSeconds} from './marketWeekData.ts';
 
 const visualFrames = visualTimeline(visualEpisode).reduce((total, scene) => total + scene.durationInFrames, 0);
 
@@ -58,6 +64,9 @@ function Studio() {
     <Composition id="NVDAStudyFull" component={NVDAStudyFull} durationInFrames={fullLongformSeconds * fps} fps={fps} {...size} />
     <Composition id="NVDARubinZoomDemo" component={NVDARubinZoomDemo} durationInFrames={rubinZoomFrames} fps={fps} {...size} />
     <Composition id="NVDABuyYouTube" component={NVDABuyYouTube} durationInFrames={nvdaBuyTotalFrames} fps={fps} {...size} />
+    <Composition id="TSMPreviewBoards" component={TSMPreviewBoards} durationInFrames={tsmPreviewTotalSeconds * fps} fps={fps} {...size} />
+    <Composition id="MarketWeekPreviewBoards" component={MarketWeekPreviewBoards} durationInFrames={mwTotalSeconds * fps} fps={fps} {...size} />
+    <Composition id="TSMStory" component={TSMStory} durationInFrames={story.length * 6 * fps} fps={fps} {...size} />
     </>
   );
 }

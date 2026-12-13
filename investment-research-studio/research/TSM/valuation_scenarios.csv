@@ -1,0 +1,4 @@
+case_id,label_zh,eps_2026e_ads_usd,eps_cagr_5y_pct,eps_2031e_ads_usd,exit_pe,exit_price_2031_usd,cum_div_5y_ads_usd,irr_5y_pct,buy_price_8pct,buy_price_10pct,buy_price_12pct,data_type,source_id,notes
+bear,下行情景 (AI放缓+双供分流),17.55,6.0,23.49,15.0,352.35,29.50,3.0,263.36,241.15,221.20,assumption,TS04;TS06;TS07,产能先开出后利用率回落且客户导入第二供应商; 退出倍数压缩至 15x
+base,基准情景 (指引兑现+先进节点爬坡),17.55,15.0,35.30,20.0,706.00,36.80,18.1,509.88,466.27,427.13,assumption,TS02;TS04;TS06;TS07,先进节点与 CoWoS 按期放量; 利润率与资本强度正常化; 退出倍数 20x
+bull,上行情景 (GPU+ASIC共振+封装扩产),17.55,22.0,47.43,24.0,1138.32,44.20,29.8,810.02,740.32,677.78,assumption,TS02;TS04;TS06;TS07,GPU 与定制 ASIC 同步放量且 ROIC 持续高于资本成本; 退出倍数 24x
