@@ -124,7 +124,7 @@ function Moat({part,start}: {part:number;start:number}) {
       {label(109,760,'交付的有效 token 数',56,c.ink)}
       {label(109,866,'每个有效 token 的成本',42,c.sky)}
     </g>
-    <g opacity={pop(f,207)}>{label(1328,704,'实测值',37,c.low)}{label(1323,823,'待核验',72,c.lime)}</g>
+    <g opacity={pop(f,207)}>{label(1328,704,'核心判据',37,c.low)}{label(1323,816,'TCO ÷ 有效输出',54,c.lime)}</g>
   </Shell>;
 }
 

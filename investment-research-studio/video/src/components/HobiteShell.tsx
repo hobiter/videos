@@ -17,9 +17,16 @@ type ShellProps = {
   children?: React.ReactNode;
 };
 
+function charUnits(char: string) {
+  if (/[a-z0-9 .,:/|\\()[\]{}+-]/i.test(char)) {
+    return /[A-Z]/.test(char) ? 0.72 : 0.56;
+  }
+  if (/[\x20-\x7e]/.test(char)) return 0.68;
+  return 1.03;
+}
+
 function fit(text: string, size: number, width: number) {
-  const units = Array.from(text).reduce((sum, char) =>
-    sum + (/[a-z0-9 ]/.test(char) ? 0.62 : 1.03), 0);
+  const units = Array.from(text).reduce((sum, char) => sum + charUnits(char), 0);
   return Math.min(size, width / Math.max(1, units));
 }
 

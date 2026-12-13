@@ -541,7 +541,7 @@ export function NVDABuyYouTube() {
       </Sequence>
 
       <Sequence from={sec(s02Window.start)} durationInFrames={sec(s02Window.dur)} name="02 股价回撤与前瞻估值">
-        <WindowScene scene={bullScenes[0]} startSec={s02Window.start} />
+        <WindowScene scene={bullScenes[0]} startSec={s02Window.start} totalSec={nvdaBuyTotalSeconds} />
       </Sequence>
 
       <Sequence from={sec(s03Cover.start)} durationInFrames={sec(s03Cover.dur)} name="03 PPT 标题页：Is NVDA Still a Buy">
@@ -696,7 +696,7 @@ export function NVDABuyYouTube() {
       </Sequence>
 
       <Sequence from={sec(s14Demand.start)} durationInFrames={sec(s14Demand.dur)} name="14 资本开支与采购承诺动画">
-        <DemandScene scene={bullScenes[2]} startSec={s14Demand.start} />
+        <DemandScene scene={bullScenes[2]} startSec={s14Demand.start} totalSec={nvdaBuyTotalSeconds} />
       </Sequence>
 
       <Sequence from={sec(s15Gdp.start)} durationInFrames={sec(s15Gdp.dur)} name="15 美国 Q3 GDP 增长支撑">
@@ -776,7 +776,7 @@ export function NVDABuyYouTube() {
       </Sequence>
 
       <Sequence from={sec(s21Hold240.start)} durationInFrames={sec(s21Hold240.dur)} name="21 240 都没卖，为什么 125 要卖？">
-        <WindowScene scene={bullScenes[0]} startSec={s21Hold240.start} />
+        <WindowScene scene={bullScenes[0]} startSec={s21Hold240.start} totalSec={nvdaBuyTotalSeconds} />
       </Sequence>
 
       <Sequence from={sec(s22Moats.start)} durationInFrames={sec(s22Moats.dur)} name="22 六层护城河：行业绝对龙头">
@@ -792,7 +792,7 @@ export function NVDABuyYouTube() {
       </Sequence>
 
       <Sequence from={sec(s25Tech.start)} durationInFrames={sec(s25Tech.dur)} name="25 GB200 vs Vera Rubin 参数对比">
-        <TechScene scene={bullScenes[3]} startSec={s25Tech.start} />
+        <TechScene scene={bullScenes[3]} startSec={s25Tech.start} totalSec={nvdaBuyTotalSeconds} />
       </Sequence>
 
       <Sequence from={sec(s26Rack.start)} durationInFrames={sec(s26Rack.dur)} name="26 机柜级系统护城河">
@@ -979,7 +979,7 @@ export function NVDABuyYouTube() {
       </Sequence>
 
       <Sequence from={sec(s41Fin.start)} durationInFrames={sec(s41Fin.dur)} name="41 12 季度营收、OCF 与 FCF">
-        <FinancialsScene scene={bullScenes[1]} startSec={s41Fin.start} />
+        <FinancialsScene scene={bullScenes[1]} startSec={s41Fin.start} totalSec={nvdaBuyTotalSeconds} />
       </Sequence>
 
       <Sequence from={sec(s42NotMemory.start)} durationInFrames={sec(s42NotMemory.dur)} name="42 为什么英伟达不是美光 / SanDisk">
@@ -1049,7 +1049,7 @@ export function NVDABuyYouTube() {
       </Sequence>
 
       <Sequence from={sec(s48BullVal.start)} durationInFrames={sec(s48BullVal.dur)} name="48 估值与前瞻倍数动态图">
-        <ValuationScene scene={bullScenes[5]} startSec={s48BullVal.start} />
+        <ValuationScene scene={bullScenes[5]} startSec={s48BullVal.start} totalSec={nvdaBuyTotalSeconds} />
       </Sequence>
 
       <Sequence from={sec(s49Trades1.start)} durationInFrames={sec(s49Trades1.dur)} name="49 实盘展示：11 月底波段总账户 +73%">

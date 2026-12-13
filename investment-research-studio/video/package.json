@@ -26,7 +26,9 @@
     "buy-yt:still": "node scripts/preflight.mjs --comp=NVDABuyYouTube --frame=27150 --output=out/NVDA-buy-yt-still.png",
     "buy-yt:render": "node scripts/preflight.mjs --render --comp=NVDABuyYouTube --output=out/NVDA-is-a-buy-youtube.mp4",
     "preflight": "node scripts/preflight.mjs",
-    "ingest": "python scripts/ingest_audio.py"
+    "ingest": "python scripts/ingest_audio.py",
+    "ingest:pptx": "python scripts/ingest_pptx.py",
+    "captions": "python scripts/query_captions.py"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

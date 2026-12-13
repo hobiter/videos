@@ -87,14 +87,16 @@ B 模式优先用于熟悉的公司。作者准备与录音目标 30–40 分钟
 ```powershell
 python -m pip install -r scripts/requirements-audio.txt
 npm.cmd run ingest -- ../sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a --id=buy_v2
+npm.cmd run ingest:pptx -- path/to/slides.pptx --id=Ep02Cloud
+npm.cmd run captions -- src/generated/nvdaBuyCaptions.json --at=915
 npm.cmd run preflight -- --comp=NVDAStudyFull --check
 npm.cmd run preflight -- --comp=NVDABuyYouTube
 npm.cmd run preflight -- --comp=NVDABuyYouTube --frame=27150
 ```
 
-- 转写输出 src/generated/buy_v2/ 下的 captions.srt、captions.json 与 silence.json。静音中点供剪辑参考。逐项复核数值、专名与时间码，再将组件导入指向审定版。重跑使用新版本号。
-- 预检读取 scripts/episode-plan.mjs。新增合成时登记素材、音轨和镜头时长，优先共享源时间轴。对照实际合成帧数，逐轨差值超过 1.5 秒即阻断。分章版扣除转场，静音片只核画面时长。时长一致仍需检查实际尾帧和听感。
-- 默认每个主镜头取中点，按行拼成 out/合成ID/contact.png。每轮只打包一次，按集硬链接所需素材，跨卷回退到定向复制。Studio 仍可浏览完整素材库。--check 跳过截图，--frame 只看单帧。
+- 转写输出 src/generated/buy_v2/ 下的 captions.srt、captions.json 与 silence.json。静音中点供剪辑参考。使用 `npm.cmd run captions` 按时间（`--at` / `--range`）或关键词（`--search`）抽查最多 10 条字幕，逐项复核数值、专名与时间码，再将组件导入指向审定版。B 模式若有 PPTX，用 `npm.cmd run ingest:pptx` 一键解包原图尺寸并生成 `out/<id>/slides.md` 清单。重跑使用新版本号。
+- 预检读取 scripts/episode-plan.mjs。新增合成时登记素材、音轨和镜头时长，优先共享源时间轴。对照实际合成帧数，逐轨差值超过 1.5 秒即阻断（流时长缺失时回退到容器总时长）。分章版扣除转场，静音片只核画面时长。时长一致仍需检查实际尾帧和听感。
+- 默认每个主镜头取中点，按行拼成 out/合成ID/contact.png，并在每张缩略图右上角自动加盖 `#序号 F帧号` 角标，方便视觉质检直接定位问题帧。每轮只打包一次，按集硬链接所需素材，跨卷回退到定向复制。Studio 仍可浏览完整素材库。--check 跳过截图，--frame 只看单帧。
 - Antigravity 或 Codex 看总览并放大可疑帧，检查长标题、字幕、来源、图例、图像加载与敏感账户信息。动态转场回 Studio 核验。使用 src/components/HobiteShell.tsx，字幕距底 104 px。确认总览后才执行 `npm.cmd run render -- --comp=NVDABuyYouTube --output=out/buy-v2.mp4`。该命令重查时长并直接导出，省略集号兼容 EP001。日志在 out/production.jsonl，记录帧号、时长、状态和路径。
 
 ## 6. 四周试行

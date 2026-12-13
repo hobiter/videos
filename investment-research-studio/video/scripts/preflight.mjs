@@ -7,6 +7,76 @@ import path from 'node:path';
 import {parseArgs} from 'node:util';
 import {episodePlan} from './episode-plan.mjs';
 
+const GLYPHS = {
+  '#': ['01010', '11111', '01010', '01010', '11111', '01010', '00000'],
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+  ' ': ['000', '000', '000', '000', '000', '000', '000'],
+  0: ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  2: ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+  3: ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+  4: ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  5: ['11111', '10000', '10000', '11110', '00001', '00001', '11110'],
+  6: ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
+  7: ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  8: ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  9: ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
+};
+
+function stampBadge(sheet, tileX, tileY, text) {
+  const scale = 2;
+  const padX = 6;
+  const padY = 4;
+  let textW = 0;
+  for (const ch of text) textW += ((GLYPHS[ch]?.[0]?.length ?? 3) + 1) * scale;
+  const boxW = textW + padX * 2 - scale;
+  const boxH = 7 * scale + padY * 2;
+  const x0 = tileX + 480 - boxW - 6;
+  const y0 = tileY + 6;
+  for (let y = y0; y < y0 + boxH; y++) {
+    for (let x = x0; x < x0 + boxW; x++) {
+      if (x < 0 || x >= sheet.width || y < 0 || y >= sheet.height) continue;
+      const idx = (sheet.width * y + x) << 2;
+      sheet.data[idx] = Math.round(sheet.data[idx] * 0.18 + 8 * 0.82);
+      sheet.data[idx + 1] = Math.round(sheet.data[idx + 1] * 0.18 + 20 * 0.82);
+      sheet.data[idx + 2] = Math.round(sheet.data[idx + 2] * 0.18 + 31 * 0.82);
+      sheet.data[idx + 3] = 255;
+    }
+  }
+  let cx = x0 + padX;
+  for (const ch of text) {
+    const rows = GLYPHS[ch];
+    if (!rows) continue;
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < rows[r].length; c++) {
+        if (rows[r][c] !== '1') continue;
+        for (let dy = 0; dy < scale; dy++) {
+          for (let dx = 0; dx < scale; dx++) {
+            const px = cx + c * scale + dx;
+            const py = y0 + padY + r * scale + dy;
+            const idx = (sheet.width * py + px) << 2;
+            sheet.data[idx] = 197;
+            sheet.data[idx + 1] = 242;
+            sheet.data[idx + 2] = 103;
+            sheet.data[idx + 3] = 255;
+          }
+        }
+      }
+    }
+    cx += (rows[0].length + 1) * scale;
+  }
+}
+
+function moveOutput(src, dest) {
+  try {
+    if (fs.existsSync(dest)) fs.rmSync(dest, {force: true});
+    fs.renameSync(src, dest);
+  } catch {
+    fs.copyFileSync(src, dest);
+    fs.rmSync(src, {force: true});
+  }
+}
+
 const {values: args} = parseArgs({options: {
   comp: {type:'string'}, output: {type:'string'}, frame: {type:'string'},
   render: {type:'boolean'}, check: {type:'boolean'},
@@ -50,8 +120,13 @@ function attach(relative) {
 function probe({file, seconds}) {
   const local = 'node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe';
   const executable = fs.existsSync(local) ? path.resolve(local) : 'ffprobe';
-  const duration = Number(execFileSync(executable,['-v','error','-select_streams','a:0',
-    '-show_entries','stream=duration','-of','csv=p=0',path.join(mediaRoot,file)],{encoding:'utf8'}).trim());
+  const target = path.join(mediaRoot, file);
+  let duration = Number(execFileSync(executable,['-v','error','-select_streams','a:0',
+    '-show_entries','stream=duration','-of','csv=p=0',target],{encoding:'utf8'}).trim());
+  if (!(duration > 0)) {
+    duration = Number(execFileSync(executable,['-v','error',
+      '-show_entries','format=duration','-of','csv=p=0',target],{encoding:'utf8'}).trim());
+  }
   log.audio.push({file,seconds,duration});
   if (!(duration > 0) || Math.abs(duration-seconds)>1.5)
     throw Error(file+' audio '+duration+'s vs scheduled '+seconds+'s (limit 1.5s)');
@@ -63,7 +138,10 @@ async function contactSheet(options,frames) {
   for (const [i,frame] of frames.entries()) {
     const {buffer} = await renderStill({...options,frame,scale:0.25,imageFormat:'png'});
     const image = PNG.sync.read(buffer);
-    PNG.bitblt(image,sheet,0,0,480,270,(i%cols)*480,Math.floor(i/cols)*270);
+    const tx = (i%cols)*480;
+    const ty = Math.floor(i/cols)*270;
+    PNG.bitblt(image,sheet,0,0,480,270,tx,ty);
+    stampBadge(sheet, tx, ty, `#${String(i + 1).padStart(2, '0')} F${frame}`);
   }
   fs.writeFileSync(path.join(temp,'result.png'), PNG.sync.write(sheet));
 }
@@ -88,7 +166,7 @@ try {
     if (!Number.isInteger(frame) || frame<0 || frame>=composition.durationInFrames) throw Error('Invalid frame');
     await renderStill({...options,frame,output:result,imageFormat:'png'});
   } else if (!args.check) await contactSheet(options,plan.frames);
-  if (!args.check) fs.renameSync(result,output);
+  if (!args.check) moveOutput(result,output);
   log.status = 'ok';
   console.log(id, log.duration+'s', plan.frames.length+' scenes', log.output ?? 'checked');
 } catch (error) {

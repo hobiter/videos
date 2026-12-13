@@ -6,7 +6,7 @@
 
 ## 1. Current Snapshot (2026-12-12)
 
-- **Last work block** — Codex, V1.1 workflow and local production tools implemented. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
+- **Last work block** — Gemini (Antigravity), V1.2 visual QA & workflow hardening on top of Codex's `bf3d27b`. No active media edit claimed. Next writer should record episode, files, and next action here before editing. See [workflow](HOBITE_WORKFLOW.md) and [brief](production/EPISODE_TEMPLATE.md).
 - **Current inventory** — 16 registrations in `video/src/index.tsx`. The table below is a historical reference. For current timings use source and the relevant media file.
 - **Latest local NVDA export by modification date** — Dec 10, `NVDABuyYouTube`, 38:26 in source, `video/out/NVDA-is-a-buy-youtube.mp4`. Inputs include `sourceMedia/NvdaBuyPptx/IsNVDAaBuy.m4a` and `video/src/generated/nvdaBuyCaptions.json`. Separate 10:06 narrated cut in `video/out/NVDA-study-full-narrated.mp4`. Publication status unknown.
 
@@ -96,6 +96,11 @@ npm.cmd run compositions
 ---
 
 ## 6. Session Log
+
+### 2026-12-12 (Gemini — V1.2 Vision QA fixes, Mode B PPTX/Caption CLIs & Workflow Tests)
+- Multimodal contact-sheet QA caught and fixed two visual bugs: (1) reused `NVDABullCase` scenes inside `NVDABuyYouTube` had pinned 100% progress bars because `BullShell` hardcoded `bullTotalSeconds` (`95s`) instead of accepting `totalSec`; (2) `EP005Chinese` (`SeriesShorts.tsx`) still rendered a forbidden `"待核验"` placeholder on screen (replaced with `"TCO ÷ 有效输出"`). Also improved mixed uppercase/symbol/CJK width estimation in `HobiteShell.tsx`.
+- Stamped `#NN F####` scene/frame badges onto `preflight.mjs` contact-sheet tiles, added container-duration fallback in `probe()`, and tightened `episode-plan.mjs` so `EP003`–`EP005`, `NVDAStudyBoards`, and `NVDARubinZoomDemo` enforce exact source durations rather than silently stretching to `durationInFrames`.
+- Completed Mode B local CLI tooling: expanded `ingest_audio.py` with multi-thread CPU execution and 30+ domain/ASR homophone corrections, added `scripts/query_captions.py` (`npm.cmd run captions`, hard-capped at ≤10 rows), added `scripts/ingest_pptx.py` (`npm.cmd run ingest:pptx`, extracts PPTX media + dimensions + speaker notes to `slides.md`), and added `video/test/workflow.test.js` (`npm.cmd run check` now passes 9/9).
 
 ### 2026-12-12 (Codex — Gemini review of PR #3, V1.1)
 - Added a shared HobiteShell, moved the existing captions intact to src/generated, and shared the 54-scene timeline with preflight. Use the commands in HOBITE_WORKFLOW.md §5 from video/.

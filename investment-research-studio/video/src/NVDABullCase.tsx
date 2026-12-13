@@ -55,20 +55,22 @@ function tx(
 function BullShell({
   scene,
   startSec,
+  totalSec = bullTotalSeconds,
   mediaLayer,
   overlayLayer,
   children,
 }: {
   scene: BullSceneMeta;
   startSec: number;
+  totalSec?: number;
   mediaLayer?: React.ReactNode;
   overlayLayer?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  return <HobiteShell tag={scene.series} title={scene.title} source={scene.sources} startSec={startSec} totalSec={bullTotalSeconds} media={mediaLayer} overlay={overlayLayer}>{children}</HobiteShell>;
+  return <HobiteShell tag={scene.series} title={scene.title} source={scene.sources} startSec={startSec} totalSec={totalSec} media={mediaLayer} overlay={overlayLayer}>{children}</HobiteShell>;
 }
 
-export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function WindowScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 450], [1.0, 1.04], {extrapolateRight: 'clamp'});
   const drawdown = ((bullProjections.closePrice / bullProjections.peakClose - 1) * 100).toFixed(1);
@@ -102,7 +104,7 @@ export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 
   return (
-    <BullShell scene={scene} startSec={startSec} overlayLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} overlayLayer={media}>
       {cards.map((card, i) => {
         const y = 274 + i * 222;
         const p = ease(f, 36 + i * 40, 32);
@@ -119,7 +121,7 @@ export function WindowScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 }
 
-export function FinancialsScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function FinancialsScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const baseY = 826;
   const maxVal = 125;
@@ -137,7 +139,7 @@ export function FinancialsScene({scene, startSec}: {scene: BullSceneMeta; startS
   const fcfP = ease(f, 150, 76);
 
   return (
-    <BullShell scene={scene} startSec={startSec}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec}>
       <rect x="100" y="268" width="1166" height="656" rx="16" fill={C.panelDeep} stroke={C.line} strokeWidth="2" />
       <rect x="1296" y="268" width="524" height="656" rx="16" fill={C.panelDeep} stroke={C.lime} strokeWidth="2" />
 
@@ -251,7 +253,7 @@ export function FinancialsScene({scene, startSec}: {scene: BullSceneMeta; startS
   );
 }
 
-export function DemandScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function DemandScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 420], [1.0, 1.035], {extrapolateRight: 'clamp'});
 
@@ -284,7 +286,7 @@ export function DemandScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   ];
 
   return (
-    <BullShell scene={scene} startSec={startSec} overlayLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} overlayLayer={media}>
       {metrics.map((m, i) => {
         const y = 274 + i * 222;
         const p = ease(f, 34 + i * 44, 32);
@@ -301,7 +303,7 @@ export function DemandScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 }
 
-export function TechScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function TechScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
 
   const media = (
@@ -330,7 +332,7 @@ export function TechScene({scene, startSec}: {scene: BullSceneMeta; startSec: nu
   );
 
   return (
-    <BullShell scene={scene} startSec={startSec} mediaLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} mediaLayer={media}>
       <rect x="100" y="274" width="1164" height="646" rx="16" fill={C.panelDeep} stroke={C.line} strokeWidth="2" />
       <rect x="140" y="308" width="22" height="22" rx="4" fill={C.sky} />
       {tx(174, 328, 'GB200 NVL72 (Blackwell)', 26, C.sky, 750)}
@@ -382,7 +384,7 @@ export function TechScene({scene, startSec}: {scene: BullSceneMeta; startSec: nu
   );
 }
 
-export function QuotesScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function QuotesScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 390], [1.0, 1.05], {extrapolateRight: 'clamp'});
 
@@ -415,7 +417,7 @@ export function QuotesScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 
   return (
-    <BullShell scene={scene} startSec={startSec} mediaLayer={media}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec} mediaLayer={media}>
       <g opacity={ease(f, 16, 24)}>
         {tx(132, 852, 'Jensen Huang · NVIDIA', 34, C.ink, 800)}
         {tx(132, 892, 'AI Infrastructure & Agentic Computing', 23, C.lime, 700)}
@@ -442,14 +444,14 @@ export function QuotesScene({scene, startSec}: {scene: BullSceneMeta; startSec: 
   );
 }
 
-export function ValuationScene({scene, startSec}: {scene: BullSceneMeta; startSec: number}) {
+export function ValuationScene({scene, startSec, totalSec = bullTotalSeconds}: {scene: BullSceneMeta; startSec: number; totalSec?: number}) {
   const f = useCurrentFrame();
   const baseY = 826;
   const maxFcf = 105;
   const maxH = 360;
 
   return (
-    <BullShell scene={scene} startSec={startSec}>
+    <BullShell scene={scene} startSec={startSec} totalSec={totalSec}>
       <rect x="100" y="274" width="900" height="644" rx="16" fill={C.panelDeep} stroke={C.lime} strokeWidth="2" />
       <rect x="1036" y="274" width="784" height="644" rx="16" fill={C.panelDeep} stroke={C.line} strokeWidth="2" />
 
