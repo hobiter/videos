@@ -1,3 +1,4 @@
+import story from '../src/tsmStory.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readdirSync, readFileSync} from 'node:fs';
@@ -13,6 +14,8 @@ import {buySeconds} from '../src/nvdaBuyTimeline.ts';
 import {ch01To02TotalSeconds, ch01WithIntroSeconds, chapter02Seconds} from '../src/nvdaLongformData.ts';
 import {restTotalSeconds} from '../src/nvdaLongformRestData.ts';
 import {shortsLength} from '../src/seriesShortsData.ts';
+import {tsmPreviewTotalSeconds} from '../src/tsmData.ts';
+import {mwTotalSeconds} from '../src/marketWeekData.ts';
 import {visualEpisode, visualTimeline} from '../src/visualEpisode.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -38,6 +41,9 @@ test('episodePlan covers all 16 registered compositions with exact frame parity'
     ['NVDAStudyFull', fullLongformSeconds * fps],
     ['NVDARubinZoomDemo', 18 * fps],
     ['NVDABuyYouTube', buySeconds * fps],
+    ['TSMPreviewBoards', tsmPreviewTotalSeconds * fps],
+    ['MarketWeekPreviewBoards', mwTotalSeconds * fps],
+    ['TSMStory', story.length * 6 * fps],
   ];
 
   const indexText = readFileSync(path.join(srcDir, 'index.tsx'), 'utf8');
@@ -77,4 +83,17 @@ test('query_captions.py enforces <= 10 output items to protect LLM context', () 
   const lines = out.trim().split(/\r?\n/);
   assert.match(lines[0], /cap=10/);
   assert.equal(lines.length - 1, 10);
+});
+
+test('TSM and MarketWeek boards use factual titles without question marks', () => {
+  const story = JSON.parse(readFileSync(path.join(srcDir, 'tsmStory.json'), 'utf8'));
+  for (const shot of story) {
+    assert.ok(!/[?？]/.test(shot.title), `tsmStory title has question mark: ${shot.title}`);
+  }
+  for (const file of ['MarketWeekPreviewBoards.tsx', 'TSMPreviewBoards.tsx']) {
+    const content = readFileSync(path.join(srcDir, file), 'utf8');
+    for (const m of content.matchAll(/title="([^"]+)"/g)) {
+      assert.ok(!/[?？]/.test(m[1]), `${file} title has question mark: ${m[1]}`);
+    }
+  }
 });
